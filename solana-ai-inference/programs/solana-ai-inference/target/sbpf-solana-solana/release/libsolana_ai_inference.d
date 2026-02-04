@@ -1,0 +1,1 @@
+/Users/8bit/Downloads/Building\ an\ On-Chain\ AI\ Protocol\ for\ Solana/solana-ai-inference/programs/solana-ai-inference/target/sbpf-solana-solana/release/libsolana_ai_inference.rlib: /Users/8bit/Downloads/Building\ an\ On-Chain\ AI\ Protocol\ for\ Solana/solana-ai-inference/programs/solana-ai-inference/src/lib.rs

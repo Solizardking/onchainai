@@ -1,0 +1,10 @@
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/sbpf-solana-solana/release/deps/libfoldhash-d6bf9a3302b5ce60.rmeta: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/fast.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/quality.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/seed.rs
+
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/sbpf-solana-solana/release/deps/libfoldhash-d6bf9a3302b5ce60.rlib: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/fast.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/quality.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/seed.rs
+
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/sbpf-solana-solana/release/deps/foldhash-d6bf9a3302b5ce60.d: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/fast.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/quality.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/seed.rs
+
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/lib.rs:
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/fast.rs:
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/quality.rs:
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/foldhash-0.1.5/src/seed.rs:

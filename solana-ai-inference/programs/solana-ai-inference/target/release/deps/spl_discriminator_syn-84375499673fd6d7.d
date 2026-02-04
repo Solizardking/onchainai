@@ -1,0 +1,9 @@
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/release/deps/libspl_discriminator_syn-84375499673fd6d7.rmeta: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/error.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/parser.rs
+
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/release/deps/libspl_discriminator_syn-84375499673fd6d7.rlib: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/error.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/parser.rs
+
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/release/deps/spl_discriminator_syn-84375499673fd6d7.d: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/lib.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/error.rs /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/parser.rs
+
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/lib.rs:
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/error.rs:
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/spl-discriminator-syn-0.1.2/src/parser.rs:

@@ -1,0 +1,5 @@
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/release/build/memoffset-f81fc7fe696f8407/build_script_build-f81fc7fe696f8407: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memoffset-0.9.1/build.rs
+
+/Users/8bit/Downloads/Building an On-Chain AI Protocol for Solana/solana-ai-inference/programs/solana-ai-inference/target/release/build/memoffset-f81fc7fe696f8407/build_script_build-f81fc7fe696f8407.d: /Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memoffset-0.9.1/build.rs
+
+/Users/8bit/.cargo/registry/src/index.crates.io-6f17d22bba15001f/memoffset-0.9.1/build.rs:

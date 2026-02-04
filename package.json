@@ -1,0 +1,36 @@
+{
+    "name": "solana-ai-protocol",
+    "version": "1.0.0",
+    "private": true,
+    "description": "On-Chain AI Protocol for Solana - Monorepo",
+    "workspaces": [
+        "frontend"
+    ],
+    "scripts": {
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev:backend": "cd backend && python main.py",
+        "build:frontend": "cd frontend && npm run build",
+        "install:frontend": "cd frontend && npm install",
+        "install:backend": "cd backend && pip install -r requirements.txt"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/your-username/solana-ai-protocol"
+    },
+    "keywords": [
+        "solana",
+        "ai",
+        "blockchain",
+        "machine-learning"
+    ],
+    "author": "cheshireterminal@gmail.com",
+    "license": "MIT",
+    "dependencies": {
+        "@trigger.dev/sdk": "^4.3.3",
+        "@types/ws": "^8.18.1",
+        "ws": "^8.19.0"
+    },
+    "devDependencies": {
+        "@trigger.dev/build": "^4.3.3"
+    }
+}
