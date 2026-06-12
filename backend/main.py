@@ -21,6 +21,7 @@ from src.routes.user import user_bp
 from src.routes.data import data_bp
 from src.routes.ai_inference import ai_bp
 from src.routes.wallet_analysis import wallet_analysis_bp
+from src.routes.dna import dna_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"))
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "asdf#FGSgvasgf$5$WGT")
@@ -33,10 +34,14 @@ CORS(
     ).split(","),
 )
 
-app.register_blueprint(user_bp, url_prefix="/api")
+# Register blueprints
+app.register_blueprint(user_bp, url_prefix="/api/user")
 app.register_blueprint(data_bp, url_prefix="/api/data")
 app.register_blueprint(ai_bp, url_prefix="/api/ai")
 app.register_blueprint(wallet_analysis_bp, url_prefix="/api/wallet")
+app.register_blueprint(
+    dna_bp, url_prefix="/api"
+)  # Route is /api/generate-dna per user spec
 
 # uncomment if you need to use database
 app.config["SQLALCHEMY_DATABASE_URI"] = (

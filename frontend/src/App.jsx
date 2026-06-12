@@ -12,6 +12,8 @@ import Dashboard from './components/Dashboard'
 import AIModels from './components/AIModels'
 import Analytics from './components/Analytics'
 import DocumentUploadStation from './components/DocumentUploadStation'
+import TriggerDashboard from './components/TriggerDashboard'
+import DnaGenerator from './components/DnaGenerator'
 import Footer from './components/Footer'
 
 function App() {
@@ -66,6 +68,27 @@ function App() {
                 <Dashboard />
               </motion.div>
             } />
+
+            <Route path="/triggers" element={
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <TriggerDashboard />
+              </motion.div>
+            } />
+
+            <Route path="/dna" element={
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <DnaGenerator />
+              </motion.div>
+            } />
+
 
             <Route path="/models" element={
               <motion.div

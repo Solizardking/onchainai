@@ -7,7 +7,21 @@ from src.models.data_submission import DataSubmissionModel, db
 from datetime import datetime
 import tempfile
 
+
 data_bp = Blueprint("data", __name__)
+
+# Store latest market report in memory (in production this should be Redis/DB)
+latest_market_report = {
+    "content": "No market data received yet.",
+    "timestamp": None,
+    "metrics": {},
+}
+
+
+@data_bp.route("/latest-market-report", methods=["GET"])
+def get_latest_market_report():
+    """Get the latest real-time market report."""
+    return jsonify(latest_market_report)
 
 
 # Initialize the enhanced data submission service
@@ -71,7 +85,7 @@ def submit_data():
             filename=filename,
             ipfs_cid=result.ipfs_cid,
             quality_score=result.quality_metrics.overall_score,
-            term_reward=result.term_reward,
+            gene_reward=result.gene_reward,
             tier=result.tier,
             metadata=json.dumps(result.metadata),
             quality_metrics=json.dumps(
@@ -112,7 +126,7 @@ def submit_data():
                     "metadata_quality": result.quality_metrics.metadata_quality,
                     "overall_score": result.quality_metrics.overall_score,
                 },
-                "term_reward": result.term_reward,
+                "gene_reward": result.gene_reward,
                 "tier": result.tier,
                 "metadata": result.metadata,
             }
@@ -174,7 +188,7 @@ def get_submissions():
                     "filename": submission.filename,
                     "ipfs_cid": submission.ipfs_cid,
                     "quality_score": submission.quality_score,
-                    "term_reward": submission.term_reward,
+                    "gene_reward": submission.gene_reward,
                     "tier": submission.tier,
                     "validated": submission.validated,
                     "validator_address": submission.validator_address,
@@ -225,7 +239,7 @@ def get_submission(submission_id):
                 "filename": submission.filename,
                 "ipfs_cid": submission.ipfs_cid,
                 "quality_score": submission.quality_score,
-                "term_reward": submission.term_reward,
+                "gene_reward": submission.gene_reward,
                 "tier": submission.tier,
                 "validated": submission.validated,
                 "validator_address": submission.validator_address,
@@ -319,6 +333,31 @@ def analyze_quality():
         service = get_data_service()
         result = service.process_data_submission(file_content, filename)
 
+        # Update global state if this is from our real-time scanner
+        # Check metadata from request if available or infer from filename
+        is_realtime = "live_market_scan" in filename or (
+            request.is_json
+            and request.get_json().get("metadata", {}).get("source")
+            == "birdeye_websocket"
+        )
+
+        if is_realtime:
+            global latest_market_report
+            latest_market_report["content"] = (
+                file_content.decode("utf-8")
+                if isinstance(file_content, bytes)
+                else str(file_content)
+            )
+            latest_market_report["timestamp"] = datetime.utcnow().isoformat()
+            latest_market_report["metrics"] = {
+                "overall_score": result.quality_metrics.overall_score,
+                "relevance": result.quality_metrics.relevance,
+                "timeliness": result.quality_metrics.timeliness,
+            }
+            latest_market_report["recommendations"] = generate_quality_recommendations(
+                result.quality_metrics
+            )
+
         return jsonify(
             {
                 "data_type": result.data_type.value,
@@ -334,7 +373,7 @@ def analyze_quality():
                     "metadata_quality": result.quality_metrics.metadata_quality,
                     "overall_score": result.quality_metrics.overall_score,
                 },
-                "estimated_reward": result.term_reward,
+                "estimated_reward": result.gene_reward,
                 "tier": result.tier,
                 "recommendations": generate_quality_recommendations(
                     result.quality_metrics
@@ -356,7 +395,7 @@ def get_stats():
             DataSubmissionModel.validated == True
         ).count()
         total_rewards = (
-            db.session.query(db.func.sum(DataSubmissionModel.term_reward)).scalar() or 0
+            db.session.query(db.func.sum(DataSubmissionModel.gene_reward)).scalar() or 0
         )
 
         # Get submissions by tier

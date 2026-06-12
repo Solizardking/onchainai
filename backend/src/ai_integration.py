@@ -93,7 +93,7 @@ class AIIntegrationService:
         try:
             # Prepare the analysis prompt
             analysis_prompt = f"""
-            Analyze the following {content_type} content for a Solana AI training data platform:
+            Analyze the following {content_type} content for the Biological Intelligence training data platform:
 
             Content:
             {content[:4000]}  # Limit content to avoid token limits
@@ -210,7 +210,7 @@ class AIIntegrationService:
                 tools.append({"function_declarations": solana_funcs})
 
             prompt_text = f"""
-            Analyze the following document for a Solana AI training data platform.
+            Analyze the following document for the Biological Intelligence training data platform.
             Use Google Search to verify facts and gather realtime context (e.g. current market conditions).
             If you see Solana addresses (wallets or tokens), use the available tools to check their live status/price.
             
@@ -384,7 +384,7 @@ class AIIntegrationService:
                         "content": [
                             {
                                 "type": "text",
-                                "text": """Analyze this image for a Solana AI training data platform. 
+                                "text": """Analyze this image for the Biological Intelligence training data platform.
                                 Provide detailed analysis including:
                                 - Visual content description
                                 - Any text visible in the image
@@ -485,7 +485,7 @@ class AIIntegrationService:
         try:
             # Prepare value assessment prompt
             value_prompt = f"""
-            As an expert in AI training data valuation and Solana ecosystem economics, 
+            As an expert in AI training data valuation and Biological Intelligence ecosystem economics, 
             assess the value of this analyzed data:
 
             Analysis Summary:

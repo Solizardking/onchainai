@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { 
-  Moon, 
-  Sun, 
-  Menu, 
-  X, 
+import {
+  Moon,
+  Sun,
+  Menu,
+  X,
   Wallet,
   Database,
   Brain,
   BarChart3,
-  Home
+  Home,
+  Zap,
+  Dna
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -24,6 +26,8 @@ const Header = ({ darkMode, toggleDarkMode }) => {
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
     { name: 'Dashboard', href: '/dashboard', icon: Database },
+    { name: 'Triggers', href: '/triggers', icon: Zap },
+    { name: 'DNA', href: '/dna', icon: Dna },
     { name: 'AI Models', href: '/models', icon: Brain },
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
   ]
@@ -67,8 +71,8 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             >
               <Brain className="h-5 w-5 text-white" />
             </motion.div>
-            <span className="text-xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-              Solana AI
+            <span className="text-xl font-bold bg-gradient-to-r from-emerald-500 to-teal-600 bg-clip-text text-transparent">
+              Biological Intelligence
             </span>
           </Link>
 
@@ -80,11 +84,10 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-primary bg-primary/10'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-accent'
-                  }`}
+                  className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive
+                    ? 'text-primary bg-primary/10'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                    }`}
                 >
                   <item.icon className="h-4 w-4" />
                   <span>{item.name}</span>
@@ -167,11 +170,10 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                      isActive
-                        ? 'text-primary bg-primary/10'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-accent'
-                    }`}
+                    className={`flex items-center space-x-2 px-3 py-2 rounded-md text-base font-medium transition-colors ${isActive
+                      ? 'text-primary bg-primary/10'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                      }`}
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <item.icon className="h-5 w-5" />
@@ -179,7 +181,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                   </Link>
                 )
               })}
-              
+
               {/* Mobile wallet connection */}
               {isWalletConnected ? (
                 <div className="px-3 py-2 space-y-2">

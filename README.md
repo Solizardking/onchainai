@@ -1,155 +1,110 @@
-# Solana AI Protocol
+# 🧬 Biological Intelligence: The Agentic Bridge for On-Chain Evolution
 
-A decentralized AI protocol on Solana that enables users to submit training data for rating and valuation, with real-time document understanding and AI-powered data analysis.
+[![Solana](https://img.shields.io/badge/Blockchain-Solana-00FFA3?logo=solana&logoColor=white)](https://solana.com)
+[![NVIDIA Evo2](https://img.shields.io/badge/AI-NVIDIA_Evo2--40b-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
+[![Storage](https://img.shields.io/badge/Storage-Cloudflare_R2-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/products/r2/)
+[![License](https://img.shields.io/badge/Protocol-Open_Science-blue)](LICENSE)
 
-## Features
+## 🌌 The Vision
 
-- **Data Submission & Rating**: Submit training data and receive quality-based ratings
-- **AI Model Registry**: Deploy and manage AI models on-chain
-- **Document Understanding**: Real-time analysis of submitted documents using Google Vertex AI
-- **Token Incentives**: Earn TERM tokens for high-quality data contributions
-- **Decentralized Inference**: Run AI models in a decentralized manner
-- **Multi-API Integration**: Seamless integration with OpenAI, Google Cloud, WandB, and Helius
+The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
 
-## Architecture
+This isn't just a dApp; it's a **Biological Proof-of-Work** system where AI-generated genetic sequences are scored for biological utility and permanently anchored to the blockchain using the `$GENE` token.
 
-The protocol consists of three main components:
+---
 
-1. **Solana Program** (`solana-ai-inference/`): On-chain smart contracts built with Anchor
-2. **Frontend** (`frontend/`): React-based user interface with 3D visualizations
-3. **Backend** (`backend/`): Flask API server for AI service integration
+## 🚀 Revolutionary Core Features
 
-## Quick Start
+### 🧠 1. Live NVIDIA NGC Inference (Evo2-40b)
+Powered by the state-of-the-art **Evo2-40b** model, the protocol performs real-time nucleotide sequence "hallucinations." 
+- **Predictive Sequencing**: Generates biologically plausible continuations of genetic seeds.
+- **Deep Context**: Leverages 40 billion parameters trained on the entire genomic diversity of life.
 
-### Prerequisites
+### 🔬 2. Real-Time Agentic Bioinformatics
+Every sequence generated is processed by an agentic pipeline that performs live scoring:
+- **PAM Site Detection**: Real-time search for `NGG` protospacer adjacent motifs to verify CRISPR-Cas9 compatibility.
+- **TATA-Box Motifs**: Programmatic identification of probable promoter sequences.
+- **GC Content Analysis**: Precision calculation of thermal stability metrics.
+- **Utility Scoring**: A weighted algorithm assessing the synthetic viability of the sequence.
 
-- Node.js 18+
-- Python 3.8+
-- Rust and Solana CLI
-- Anchor CLI
+### 🛡️ 3. Solana Attestation Service (SAS) Integration
+We utilize the **Solana Attestation Service** to create an immutable link between AI inference and on-chain state.
+- **Verifiable Proofs**: Every generation derives a unique **Attestation PDA**.
+- **Schema-Based Truth**: Biological metrics are anchored against a standardized on-chain schema.
+- **Revocable Credentials**: Advanced credential management for verified research contributors.
 
-### Installation
+### ☁️ 4. Distributed Document Gallery (Cloudflare R2)
+Protocol documentation and mission-critical whitepapers are hosted on **Cloudflare R2**, ensuring:
+- **Censorship Resistance**: Distributed object storage for decentralized science (DeSci).
+- **Global Availability**: S3-compatible documented assets served with high-performance edge delivery.
 
-1. Clone the repository and install dependencies:
+---
+
+## 🛠️ The Agentic Pipeline
+
+1.  **Generation**: User provides a genetic seed (e.g., `ACTGACTGACTGACTG`). The NVIDIA Evo2-40b model predicts the next 150 base pairs.
+2.  **Scoring**: The Biological Agent analyzes the sequence for CRISPR potential and promoter strength.
+3.  **Blockchain Sync**: Proof-of-Generation is broadcast to the Solana Devnet.
+4.  **SAS Attestation**: The system derives an on-chain Attestation proof, permanently recording the biological validity of the result.
+
+---
+
+## 📦 Project Structure
 
 ```bash
-# Install Solana program dependencies
-cd solana-ai-inference
-yarn install
+├── backend/                # Flask API (Python)
+│   ├── src/routes/data.py   # Biological Data Logic
+│   └── main.py             # Server Entry Point
+├── frontend/               # Protocol Frontend (React + Vite)
+│   ├── sas-client/         # Custom Solana Attestation Service Client
+│   ├── components/         # Premium Cyberpunk UI Components
+│   └── services/           # AI & Attestation Service Layer
+└── static/docs/            # R2-mirrored Protocol Documentation
+```
 
-# Install frontend dependencies
-cd ../frontend
-pnpm install
+---
 
-# Install backend dependencies
-cd ../backend
+## ⚡ Quick Start
+
+### 1. Prerequisite Configuration
+Create a `.env` in the `backend/` directory:
+```env
+NVIDIA_API_KEY=nvapi-... # Your NGC API Key
+SOLANA_RPC_URL=https://api.devnet.solana.com
+CLOUDFLARE_S3_API_URL=https://...r2.dev
+```
+
+### 2. Launch the Backend
+```bash
+cd backend
+python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+python main.py
 ```
 
-2. Set up environment variables:
-
+### 3. Launch the Agentic Bridge
 ```bash
-cp .env.example .env
-# Edit .env with your API keys
+cd dna-protocol_-agentic-generator
+npm install
+npm run dev
 ```
 
-3. Start the development servers:
+---
 
-```bash
-# Terminal 1: Start Solana local validator
-solana-test-validator
+## 🧬 Why This Matters (The Revolution)
 
-# Terminal 2: Deploy Solana program
-cd solana-ai-inference
-anchor build
-anchor deploy
+Traditional bioinformatics is siloed. Biological data is often unverified, and AI research is detached from execution. 
 
-# Terminal 3: Start backend API
-cd backend
-source venv/bin/activate
-python src/main.py
+The **Biological Intelligence Protocol** solves this by:
+1.  **DeSci (Decentralized Science)**: Open-sourcing the generation of genetic intelligence.
+2.  **Immutability**: Ensuring that AI "hallucinations" in biology are tracked, hashed, and attested on-chain to prevent data poisoning.
+3.  **Autonomous Life**: Providing the foundational "genetic code" for future TEE-secured AI agents that live and evolve on the blockchain using the `$GENE` utility token.
 
-# Terminal 4: Start frontend
-cd frontend
-pnpm run dev --host
-```
+**We are writing the source code for the future of synthetic life.**
 
-## API Integration
+---
 
-The protocol integrates with multiple external services:
-
-- **OpenAI**: Advanced AI models for data analysis and content generation
-- **Google Vertex AI**: Document understanding and multimodal AI capabilities
-- **Helius**: Enhanced Solana RPC with webhooks and transaction parsing
-- **WandB**: Experiment tracking and model visualization
-- **IPFS**: Decentralized storage for AI models and training data
-
-## Smart Contract
-
-The Solana program includes the following key instructions:
-
-- `initialize_model`: Register a new AI model
-- `submit_data`: Submit training data for evaluation
-- `rate_data`: Rate the quality of submitted data
-- `make_inference`: Request AI model inference
-- `stake_tokens`: Stake TERM tokens for rewards
-
-## Development
-
-### Project Structure
-
-```
-solana-ai-protocol/
-├── solana-ai-inference/     # Anchor program
-│   ├── programs/
-│   │   └── solana-ai-inference/
-│   │       └── src/
-│   │           └── lib.rs   # Main program logic
-│   └── tests/               # Program tests
-├── frontend/                # React frontend
-│   ├── src/
-│   │   ├── components/      # UI components
-│   │   ├── hooks/          # Custom hooks
-│   │   └── lib/            # Utilities
-│   └── public/             # Static assets
-├── backend/                 # Flask backend
-│   ├── src/
-│   │   ├── routes/         # API endpoints
-│   │   ├── models/         # Database models
-│   │   └── main.py         # Entry point
-│   └── requirements.txt    # Python dependencies
-└── docs/                   # Documentation
-```
-
-### Testing
-
-```bash
-# Test Solana program
-cd solana-ai-inference
-anchor test
-
-# Test backend
-cd backend
-python -m pytest
-
-# Test frontend
-cd frontend
-pnpm test
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
-
-## License
-
-MIT License - see LICENSE file for details.
-
-## Support
-
-For questions and support, please open an issue on GitHub or contact the development team.
+<div align="center">
+  <p><i>A project built for the intersection of AGI, Biology, and Solana.</i></p>
+</div>

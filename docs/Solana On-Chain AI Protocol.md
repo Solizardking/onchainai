@@ -1,18 +1,18 @@
 '''
-# Solana On-Chain AI Protocol
+# Biological Intelligence: On-Chain AI Protocol
 
 ## 1. Project Overview
 
-This document outlines the architecture and implementation of a decentralized, on-chain AI protocol built on the Solana blockchain. The platform empowers users to submit, validate, and monetize high-quality AI training data, receiving rewards in the native `TERM` token. The system leverages a sophisticated backend with integrated AI services for real-time document understanding, quality assessment, and value assignment, providing a robust ecosystem for decentralized AI development.
+This document outlines the architecture and implementation of a decentralized, on-chain AI protocol built on the Solana blockchain. The platform empowers users to submit, validate, and monetize high-quality AI training data, receiving rewards in the native `$GENE` token. The system leverages a sophisticated backend with integrated AI services for real-time biological data understanding, quality assessment, and value assignment, providing a robust ecosystem for the Biological Intelligence protocol.
 
-The protocol is designed to address the growing demand for high-quality, verifiably-sourced training data for AI models. By creating a transparent and rewarding system, we incentivize the contribution of valuable datasets while ensuring data integrity and provenance through the Solana blockchain.
+The protocol is designed to address the growing demand for high-quality, verifiably-sourced training data for biological and artificial intelligence models. By creating a transparent and rewarding system, we incentivize the contribution of valuable datasets while ensuring data integrity and provenance through the Solana blockchain.
 
 ### Key Features:
 
-- **Decentralized Data Submission:** Users can submit various data formats (text, PDF, images, etc.) for AI model training.
-- **AI-Powered Quality Assessment:** An advanced quality analysis engine evaluates data across multiple metrics, including completeness, accuracy, uniqueness, and relevance to the Solana ecosystem.
+- **Decentralized Data Submission:** Users can submit various data formats (text, PDF, images, DNA sequences, etc.) for AI model training.
+- **AI-Powered Quality Assessment:** An advanced quality analysis engine evaluates data across multiple metrics, including completeness, accuracy, uniqueness, and relevance to the Biological Intelligence ecosystem.
 - **Real-time Value Assignment:** The system uses AI to determine the monetary value, utility, and market demand of submitted data.
-- **Tier-Based Reward System:** Contributors are rewarded with `TERM` tokens based on a multi-tiered system (Platinum, Diamond, Gold, Silver, Bronze) that reflects data quality and value.
+- **Tier-Based Reward System:** Contributors are rewarded with `$GENE` tokens based on a multi-tiered system (Platinum, Diamond, Gold, Silver, Bronze) that reflects data quality and value.
 - **On-Chain Validation:** All data submissions and quality scores are recorded on the Solana blockchain for transparency and immutability.
 - **Modern User Interface:** A comprehensive React-based frontend provides a seamless user experience for data submission, analytics, and model management.
 
@@ -37,7 +37,7 @@ The core logic of the protocol is encapsulated in a Solana smart contract develo
 
 - **AI Model Registry:** A registry of all AI models available on the platform.
 - **Data Submissions:** Handling the on-chain recording of data submissions.
-- **Staking and Rewards:** Managing the staking of `TERM` tokens and the distribution of rewards to data contributors and validators.
+- **Staking and Rewards:** Managing the staking of `$GENE` tokens and the distribution of rewards to data contributors and validators.
 
 ### 2.2. Backend Services
 

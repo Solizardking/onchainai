@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { 
-  TrendingUp, 
-  Database, 
-  Award, 
-  Users, 
+import {
+  TrendingUp,
+  Database,
+  Award,
+  Users,
   FileText,
   Eye,
   Download,
@@ -58,7 +58,7 @@ const Dashboard = () => {
         submitter_address: 'AJu9...VTM8',
         data_type: 'pdf',
         quality_score: 92.5,
-        term_reward: 1850,
+        gene_reward: 1850,
         tier: 'Diamond',
         validated: true,
         submitted_at: '2024-01-15T10:30:00Z',
@@ -70,7 +70,7 @@ const Dashboard = () => {
         submitter_address: 'BKv8...XYZ9',
         data_type: 'json',
         quality_score: 85.2,
-        term_reward: 1420,
+        gene_reward: 1420,
         tier: 'Gold',
         validated: true,
         submitted_at: '2024-01-14T15:45:00Z',
@@ -82,7 +82,7 @@ const Dashboard = () => {
         submitter_address: 'CL9m...ABC1',
         data_type: 'csv',
         quality_score: 78.9,
-        term_reward: 1180,
+        gene_reward: 1180,
         tier: 'Silver',
         validated: false,
         submitted_at: '2024-01-14T09:20:00Z',
@@ -94,7 +94,7 @@ const Dashboard = () => {
         submitter_address: 'DM4n...DEF2',
         data_type: 'image',
         quality_score: 71.3,
-        term_reward: 890,
+        gene_reward: 890,
         tier: 'Silver',
         validated: true,
         submitted_at: '2024-01-13T14:10:00Z',
@@ -106,7 +106,7 @@ const Dashboard = () => {
         submitter_address: 'EN5o...GHI3',
         data_type: 'text',
         quality_score: 66.7,
-        term_reward: 720,
+        gene_reward: 720,
         tier: 'Bronze',
         validated: true,
         submitted_at: '2024-01-13T11:30:00Z',
@@ -123,13 +123,13 @@ const Dashboard = () => {
   useEffect(() => {
     let filtered = submissions.filter(submission => {
       const matchesSearch = submission.filename.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           submission.submitter_address.toLowerCase().includes(searchTerm.toLowerCase())
+        submission.submitter_address.toLowerCase().includes(searchTerm.toLowerCase())
       const matchesTier = filterTier === 'all' || submission.tier === filterTier
       const matchesType = filterType === 'all' || submission.data_type === filterType
-      
+
       return matchesSearch && matchesTier && matchesType
     })
-    
+
     setFilteredSubmissions(filtered)
   }, [submissions, searchTerm, filterTier, filterType])
 
@@ -212,11 +212,11 @@ const Dashboard = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">TERM Rewards</CardTitle>
+            <CardTitle className="text-sm font-medium">$GENE Rewards</CardTitle>
             <Coins className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">₮{(stats.total_rewards_distributed / 1000000).toFixed(1)}M</div>
+            <div className="text-2xl font-bold">🧬{(stats.total_rewards_distributed / 1000000).toFixed(1)}M</div>
             <p className="text-xs text-muted-foreground">
               <span className="text-green-600">+23%</span> from last month
             </p>
@@ -281,8 +281,8 @@ const Dashboard = () => {
                 <div className="flex items-center space-x-2">
                   <div className="text-sm font-medium">{count}</div>
                   <div className="w-20 bg-muted rounded-full h-2">
-                    <div 
-                      className="bg-primary h-2 rounded-full" 
+                    <div
+                      className="bg-primary h-2 rounded-full"
                       style={{ width: `${(count / Math.max(...Object.values(stats.type_distribution))) * 100}%` }}
                     />
                   </div>
@@ -376,17 +376,17 @@ const Dashboard = () => {
                         <span>{formatDate(submission.submitted_at)}</span>
                       </div>
                     </div>
-                    
+
                     <div className="flex items-center space-x-4">
                       <div className="text-right">
                         <div className="text-sm font-medium">
                           Quality: {submission.quality_score}%
                         </div>
-                        <div className="text-sm text-green-600 font-medium">
-                          ₮{submission.term_reward}
+                        <div className="text-sm text-emerald-600 font-medium">
+                          🧬{submission.gene_reward}
                         </div>
                       </div>
-                      
+
                       <div className="flex space-x-2">
                         <Button variant="outline" size="sm">
                           <Eye className="h-4 w-4" />
@@ -399,7 +399,7 @@ const Dashboard = () => {
                   </div>
                 </motion.div>
               ))}
-              
+
               {filteredSubmissions.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
                   <Database className="h-12 w-12 mx-auto mb-4 opacity-50" />

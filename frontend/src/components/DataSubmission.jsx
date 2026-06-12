@@ -1,11 +1,11 @@
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Upload, 
-  FileText, 
-  Image, 
-  Database, 
-  CheckCircle, 
+import {
+  Upload,
+  FileText,
+  Image,
+  Database,
+  CheckCircle,
   AlertCircle,
   Loader2,
   Sparkles,
@@ -44,7 +44,7 @@ const DataSubmission = () => {
     e.preventDefault()
     e.stopPropagation()
     setDragActive(false)
-    
+
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       handleFile(e.dataTransfer.files[0])
     }
@@ -73,14 +73,14 @@ const DataSubmission = () => {
 
   const analyzeFile = async (file) => {
     setAnalyzing(true)
-    
+
     try {
       const formData = new FormData()
       formData.append('file', file)
 
       // Simulate API call to analyze document
       await new Promise(resolve => setTimeout(resolve, 3000))
-      
+
       // Mock analysis result
       const mockAnalysis = {
         analysis: {
@@ -115,7 +115,7 @@ const DataSubmission = () => {
       }
 
       setAnalysis(mockAnalysis)
-      
+
       toast({
         title: "Analysis Complete",
         description: "Your file has been analyzed successfully!",
@@ -133,11 +133,11 @@ const DataSubmission = () => {
 
   const submitToBlockchain = async () => {
     setSubmitting(true)
-    
+
     try {
       // Simulate blockchain submission
       await new Promise(resolve => setTimeout(resolve, 2000))
-      
+
       setSubmitted(true)
       toast({
         title: "Submission Successful!",
@@ -188,7 +188,7 @@ const DataSubmission = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-xl text-muted-foreground max-w-2xl mx-auto"
           >
-            Upload your data for AI-powered quality analysis and earn TERM tokens based on value assessment
+            Upload your data for AI-powered quality analysis and earn $GENE tokens based on biological value assessment
           </motion.p>
         </div>
 
@@ -212,11 +212,10 @@ const DataSubmission = () => {
                 </CardHeader>
                 <CardContent>
                   <div
-                    className={`relative border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-                      dragActive 
-                        ? 'border-primary bg-primary/5' 
+                    className={`relative border-2 border-dashed rounded-lg p-8 text-center transition-colors ${dragActive
+                        ? 'border-primary bg-primary/5'
                         : 'border-muted-foreground/25 hover:border-muted-foreground/50'
-                    }`}
+                      }`}
                     onDragEnter={handleDrag}
                     onDragLeave={handleDrag}
                     onDragOver={handleDrag}
@@ -228,7 +227,7 @@ const DataSubmission = () => {
                       onChange={handleChange}
                       accept=".pdf,.txt,.json,.csv,.jpg,.jpeg,.png"
                     />
-                    
+
                     {file ? (
                       <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
@@ -331,7 +330,7 @@ const DataSubmission = () => {
                         {/* Overall Score */}
                         <div className="text-center">
                           <div className="inline-flex items-center space-x-2 mb-2">
-                            <Badge 
+                            <Badge
                               className={`${getTierColor(analysis.analysis.confidence_score)} text-white px-3 py-1`}
                             >
                               <Award className="h-3 w-3 mr-1" />
@@ -366,9 +365,9 @@ const DataSubmission = () => {
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium">TERM Reward</span>
-                            <span className="text-lg font-bold text-purple-600">
-                              ₮{Math.floor(analysis.value_assessment.monetary_value * 10)}
+                            <span className="text-sm font-medium">$GENE Reward</span>
+                            <span className="text-lg font-bold text-emerald-600">
+                              🧬{Math.floor(analysis.value_assessment.monetary_value * 10)}
                             </span>
                           </div>
                         </div>
@@ -427,7 +426,7 @@ const DataSubmission = () => {
                       <TabsTrigger value="topics">Topics</TabsTrigger>
                       <TabsTrigger value="value">Value</TabsTrigger>
                     </TabsList>
-                    
+
                     <TabsContent value="overview" className="space-y-4">
                       <div className="grid md:grid-cols-2 gap-4">
                         <div>
@@ -446,15 +445,15 @@ const DataSubmission = () => {
                         <h4 className="font-medium mb-2">Sentiment Analysis</h4>
                         <div className="flex items-center space-x-2">
                           <span className="text-sm">Negative</span>
-                          <Progress 
-                            value={(analysis.analysis.sentiment_score + 1) * 50} 
-                            className="flex-1" 
+                          <Progress
+                            value={(analysis.analysis.sentiment_score + 1) * 50}
+                            className="flex-1"
                           />
                           <span className="text-sm">Positive</span>
                         </div>
                       </div>
                     </TabsContent>
-                    
+
                     <TabsContent value="entities" className="space-y-2">
                       {analysis.analysis.key_entities.map((entity, index) => (
                         <div key={index} className="flex items-center justify-between p-2 bg-muted/50 rounded">
@@ -470,7 +469,7 @@ const DataSubmission = () => {
                         </div>
                       ))}
                     </TabsContent>
-                    
+
                     <TabsContent value="topics" className="space-y-2">
                       <div className="flex flex-wrap gap-2">
                         {analysis.analysis.topics.map((topic, index) => (
@@ -480,7 +479,7 @@ const DataSubmission = () => {
                         ))}
                       </div>
                     </TabsContent>
-                    
+
                     <TabsContent value="value" className="space-y-4">
                       <div className="grid md:grid-cols-2 gap-4">
                         <div className="space-y-3">

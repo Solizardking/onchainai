@@ -6,13 +6,16 @@ seeds = false
 skip-lint = false
 
 [programs.localnet]
-solana_ai_inference = "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS"
+biological_intelligence = "Bg96xPuC3Mt2xnEnQPQBJY8QBqD6J7hn3WgnqDK43pKT"
+
+[programs.devnet]
+biological_intelligence = "Bg96xPuC3Mt2xnEnQPQBJY8QBqD6J7hn3WgnqDK43pKT"
 
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "Localnet"
+cluster = "Devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]

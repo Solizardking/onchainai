@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { 
-  Brain, 
-  Zap, 
-  CheckCircle, 
-  Clock, 
+import {
+  Brain,
+  Zap,
+  CheckCircle,
+  Clock,
   TrendingUp,
   Users,
   Activity,
@@ -19,7 +19,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { 
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -50,7 +50,7 @@ const AIModels = () => {
         model_cid: 'QmX4Rz8vN9mK2pL5qW7tY3uI6oP8jH1sD4fG9cB2aE5xM7',
         api_endpoint: 'https://api.solana-ai.com/models/sentiment',
         accuracy: 92.5,
-        term_reward_rate: 150,
+        gene_reward_rate: 150,
         training_complete: true,
         active: true,
         validation_count: 89,
@@ -67,7 +67,7 @@ const AIModels = () => {
         model_cid: 'QmY5Sz9wO0nL3qM6rX8uZ4vJ7pQ9kI2tE5gH0dC3bF6yN8',
         api_endpoint: 'https://api.solana-ai.com/models/defi-classifier',
         accuracy: 88.7,
-        term_reward_rate: 120,
+        gene_reward_rate: 120,
         training_complete: true,
         active: true,
         validation_count: 67,
@@ -84,7 +84,7 @@ const AIModels = () => {
         model_cid: 'QmZ6Ta0xP1nM4rN7sY9wA5kL8qR2jI3uF6hG1eD4cG7zO9',
         api_endpoint: 'https://api.solana-ai.com/models/audit',
         accuracy: 95.3,
-        term_reward_rate: 200,
+        gene_reward_rate: 200,
         training_complete: false,
         active: false,
         validation_count: 23,
@@ -101,7 +101,7 @@ const AIModels = () => {
         model_cid: 'QmA7Ub1yQ2oN5sO8tZ0xB6mM9rP4kJ5vG8iH2fE6dH8aP0',
         api_endpoint: 'https://api.solana-ai.com/models/nft-generator',
         accuracy: 86.9,
-        term_reward_rate: 100,
+        gene_reward_rate: 100,
         training_complete: true,
         active: true,
         validation_count: 45,
@@ -272,7 +272,7 @@ const AIModels = () => {
                 <TabsTrigger value="training">Training</TabsTrigger>
                 <TabsTrigger value="inactive">Inactive</TabsTrigger>
               </TabsList>
-              
+
               <TabsContent value="all" className="space-y-4 mt-6">
                 {models.map((model, index) => {
                   const IconComponent = getModelTypeIcon(model.type)
@@ -297,7 +297,7 @@ const AIModels = () => {
                               </p>
                             </div>
                           </div>
-                          
+
                           <div className="flex flex-wrap items-center gap-4 mb-3">
                             <Badge variant={model.active ? "default" : "secondary"}>
                               {model.active ? 'Active' : 'Inactive'}
@@ -309,7 +309,7 @@ const AIModels = () => {
                               {model.type.replace('_', ' ')}
                             </Badge>
                           </div>
-                          
+
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                             <div>
                               <span className="text-muted-foreground">Accuracy</span>
@@ -321,7 +321,7 @@ const AIModels = () => {
                             </div>
                             <div>
                               <span className="text-muted-foreground">Reward Rate</span>
-                              <div className="font-medium">₮{model.term_reward_rate}</div>
+                              <div className="font-medium">🧬{model.gene_reward_rate}</div>
                             </div>
                             <div>
                               <span className="text-muted-foreground">Last Used</span>
@@ -329,7 +329,7 @@ const AIModels = () => {
                             </div>
                           </div>
                         </div>
-                        
+
                         <div className="flex items-center space-x-2">
                           {model.active ? (
                             <Button
@@ -348,7 +348,7 @@ const AIModels = () => {
                               <Play className="h-4 w-4" />
                             </Button>
                           )}
-                          
+
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button variant="outline" size="sm">
@@ -365,7 +365,7 @@ const AIModels = () => {
                               <DropdownMenuItem onClick={() => handleModelAction(model.id, 'update')}>
                                 Update Model
                               </DropdownMenuItem>
-                              <DropdownMenuItem 
+                              <DropdownMenuItem
                                 className="text-red-600"
                                 onClick={() => handleModelAction(model.id, 'delete')}
                               >
@@ -375,7 +375,7 @@ const AIModels = () => {
                           </DropdownMenu>
                         </div>
                       </div>
-                      
+
                       {model.accuracy && (
                         <div className="mt-4">
                           <div className="flex justify-between text-sm mb-1">
@@ -389,7 +389,7 @@ const AIModels = () => {
                   )
                 })}
               </TabsContent>
-              
+
               <TabsContent value="active" className="space-y-4 mt-6">
                 {models.filter(model => model.active).map((model, index) => (
                   <div key={model.id} className="border rounded-lg p-4">
@@ -398,7 +398,7 @@ const AIModels = () => {
                   </div>
                 ))}
               </TabsContent>
-              
+
               <TabsContent value="training" className="space-y-4 mt-6">
                 {models.filter(model => !model.training_complete).map((model, index) => (
                   <div key={model.id} className="border rounded-lg p-4">
@@ -407,7 +407,7 @@ const AIModels = () => {
                   </div>
                 ))}
               </TabsContent>
-              
+
               <TabsContent value="inactive" className="space-y-4 mt-6">
                 {models.filter(model => !model.active).map((model, index) => (
                   <div key={model.id} className="border rounded-lg p-4">

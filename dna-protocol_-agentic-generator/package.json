@@ -1,0 +1,38 @@
+{
+  "name": "dna-protocol:-agentic-generator",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@google/genai": "^1.39.0",
+    "@solana/accounts": "^6.0.1",
+    "@solana/addresses": "^6.0.1",
+    "@solana/codecs": "^6.0.1",
+    "@solana/errors": "^6.0.1",
+    "@solana/instructions": "^6.0.1",
+    "@solana/keys": "^6.0.1",
+    "@solana/kit": "^5.5.1",
+    "@solana/programs": "^6.0.1",
+    "@solana/rpc": "^6.0.1",
+    "@solana/signers": "^6.0.1",
+    "@solana/transaction-messages": "^6.0.1",
+    "@solana/web3.js": "^1.98.4",
+    "buffer": "^6.0.3",
+    "gill": "^0.14.0",
+    "lucide-react": "^0.563.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sas-lib": "^1.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
