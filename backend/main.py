@@ -43,10 +43,14 @@ app.register_blueprint(
     dna_bp, url_prefix="/api"
 )  # Route is /api/generate-dna per user spec
 
-# uncomment if you need to use database
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
-)
+# Database — use PostgreSQL on Render, SQLite locally
+DATABASE_URL = os.getenv("DATABASE_URL", "")
+if DATABASE_URL and DATABASE_URL.startswith("postgres"):
+    app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        f"sqlite:///{os.path.join(os.path.dirname(__file__), 'database', 'app.db')}"
+    )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 with app.app_context():
@@ -71,4 +75,5 @@ def serve(path):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5001)
+    debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
+    app.run(debug=debug_mode, host="0.0.0.0", port=int(os.getenv("PORT", 5001)))

@@ -47,7 +47,7 @@ class DataSubmissionResult:
     quality_metrics: QualityMetrics
     metadata: Dict[str, Any]
     ipfs_cid: Optional[str] = None
-    gene_reward: int = 0
+    clawd_reward: int = 0
     tier: str = "Bronze"
 
 
@@ -382,11 +382,11 @@ class DataSubmissionService:
 
         return min(metadata_count * 10, 100.0)
 
-    def calculate_gene_reward(
+    def calculate_clawd_reward(
         self, quality_metrics: QualityMetrics, data_size: int
     ) -> Tuple[int, str]:
-        """Calculate $GENE token reward based on quality metrics and data size."""
-        base_reward = 100  # Base reward in $GENE tokens
+        """Calculate $CLAD token reward based on quality metrics and data size."""
+        base_reward = 100  # Base reward in $CLAD tokens
 
         # Quality multiplier based on overall score
         if quality_metrics.overall_score >= 90:
@@ -444,7 +444,7 @@ class DataSubmissionService:
         quality_metrics = self.analyze_content_quality(content_text, data_type)
 
         # Calculate reward
-        gene_reward, tier = self.calculate_gene_reward(
+        clawd_reward, tier = self.calculate_clawd_reward(
             quality_metrics, len(file_content)
         )
 
@@ -467,7 +467,7 @@ class DataSubmissionService:
             quality_metrics=quality_metrics,
             metadata=submission_metadata,
             ipfs_cid=ipfs_cid,
-            gene_reward=gene_reward,
+            clawd_reward=clawd_reward,
             tier=tier,
         )
 
@@ -502,7 +502,7 @@ class DataSubmissionModel(db.Model):
     submitter = db.Column(db.String(50))  # Wallet address
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
     quality_score = db.Column(db.Float)
-    gene_reward = db.Column(db.Integer)
+    clawd_reward = db.Column(db.Integer)
     status = db.Column(db.String(20), default="pending")
 
 

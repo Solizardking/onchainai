@@ -85,7 +85,7 @@ def submit_data():
             filename=filename,
             ipfs_cid=result.ipfs_cid,
             quality_score=result.quality_metrics.overall_score,
-            gene_reward=result.gene_reward,
+            clawd_reward=result.clawd_reward,
             tier=result.tier,
             metadata=json.dumps(result.metadata),
             quality_metrics=json.dumps(
@@ -126,7 +126,7 @@ def submit_data():
                     "metadata_quality": result.quality_metrics.metadata_quality,
                     "overall_score": result.quality_metrics.overall_score,
                 },
-                "gene_reward": result.gene_reward,
+                "clawd_reward": result.clawd_reward,
                 "tier": result.tier,
                 "metadata": result.metadata,
             }
@@ -188,7 +188,7 @@ def get_submissions():
                     "filename": submission.filename,
                     "ipfs_cid": submission.ipfs_cid,
                     "quality_score": submission.quality_score,
-                    "gene_reward": submission.gene_reward,
+                    "clawd_reward": submission.clawd_reward,
                     "tier": submission.tier,
                     "validated": submission.validated,
                     "validator_address": submission.validator_address,
@@ -239,7 +239,7 @@ def get_submission(submission_id):
                 "filename": submission.filename,
                 "ipfs_cid": submission.ipfs_cid,
                 "quality_score": submission.quality_score,
-                "gene_reward": submission.gene_reward,
+                "clawd_reward": submission.clawd_reward,
                 "tier": submission.tier,
                 "validated": submission.validated,
                 "validator_address": submission.validator_address,
@@ -373,7 +373,7 @@ def analyze_quality():
                     "metadata_quality": result.quality_metrics.metadata_quality,
                     "overall_score": result.quality_metrics.overall_score,
                 },
-                "estimated_reward": result.gene_reward,
+                "estimated_reward": result.clawd_reward,
                 "tier": result.tier,
                 "recommendations": generate_quality_recommendations(
                     result.quality_metrics
@@ -395,7 +395,7 @@ def get_stats():
             DataSubmissionModel.validated == True
         ).count()
         total_rewards = (
-            db.session.query(db.func.sum(DataSubmissionModel.gene_reward)).scalar() or 0
+            db.session.query(db.func.sum(DataSubmissionModel.clawd_reward)).scalar() or 0
         )
 
         # Get submissions by tier

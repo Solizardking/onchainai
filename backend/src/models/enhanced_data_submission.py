@@ -166,7 +166,7 @@ class EnhancedDataSubmissionService(DataSubmissionService):
                 quality_metrics=basic_result.quality_metrics,
                 metadata=basic_result.metadata,
                 ipfs_cid=basic_result.ipfs_cid,
-                gene_reward=enhanced_reward,
+                clawd_reward=enhanced_reward,
                 tier=enhanced_tier,
                 ai_analysis=ai_analysis,
                 value_assessment=value_assessment,
@@ -185,7 +185,7 @@ class EnhancedDataSubmissionService(DataSubmissionService):
                 quality_metrics=basic_result.quality_metrics,
                 metadata=basic_result.metadata,
                 ipfs_cid=basic_result.ipfs_cid,
-                gene_reward=basic_result.gene_reward,
+                clawd_reward=basic_result.clawd_reward,
                 tier=basic_result.tier,
                 ai_analysis=None,
                 value_assessment=None,
@@ -420,9 +420,9 @@ class EnhancedDataSubmissionService(DataSubmissionService):
         value_assessment: ValueAssessment,
         data_size: int,
     ) -> Tuple[int, str]:
-        """Calculate enhanced $GENE token reward based on AI analysis."""
+        """Calculate enhanced $CLAD token reward based on AI analysis."""
 
-        base_reward = 100  # Base reward in $GENE tokens
+        base_reward = 100  # Base reward in $CLAD tokens
 
         # Enhanced quality multiplier
         if enhanced_metrics.overall_score >= 95:
@@ -566,7 +566,7 @@ class EnhancedDataSubmissionService(DataSubmissionService):
                 else 0
             ),
             "tier": submission.tier,
-            "reward": submission.gene_reward,
+            "reward": submission.clawd_reward,
         }
 
         return analytics
