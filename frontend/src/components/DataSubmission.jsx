@@ -188,7 +188,7 @@ const DataSubmission = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-xl text-muted-foreground max-w-2xl mx-auto"
           >
-            Upload your data for AI-powered quality analysis and earn $GENE tokens based on biological value assessment
+            Upload your data for AI-powered quality analysis and earn $clawd tokens based on biological value assessment
           </motion.p>
         </div>
 
@@ -365,7 +365,7 @@ const DataSubmission = () => {
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium">$GENE Reward</span>
+                            <span className="text-sm font-medium">$clawd Reward</span>
                             <span className="text-lg font-bold text-emerald-600">
                               🧬{Math.floor(analysis.value_assessment.monetary_value * 10)}
                             </span>

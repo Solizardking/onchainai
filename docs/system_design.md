@@ -25,7 +25,7 @@ The Solana program will be the heart of the protocol, defining the on-chain logi
 *   **`ModelRegistry`**: Stores information about each AI model, including its owner, IPFS/Arweave CID, verification token, ZK proof hash, and other metadata.
 *   **`ModelValidator`**: Represents a validator node in the network, tracking their staked tokens, reputation, and validation history.
 *   **`DataSubmission`**: Stores information about each data submission, including the user, data CID, data type, quality score, and rewards.
-*   **`StakingAccount`**: Manages the staking of the protocol's native token ($GENE), including lock duration and rewards.
+*   **`StakingAccount`**: Manages the staking of the protocol's native token ($clawd), including lock duration and rewards.
 
 ### Key Instructions:
 
@@ -33,7 +33,7 @@ The Solana program will be the heart of the protocol, defining the on-chain logi
 *   **`submit_data`**: Allows users to submit training data for rating and rewards.
 *   **`rate_data`**: An instruction for validators to rate the quality of submitted data.
 *   **`make_inference`**: Initiates an AI inference request for a specific model.
-*   **`stake_tokens`**: Allows users to stake $GENE tokens for rewards and governance rights.
+*   **`stake_tokens`**: Allows users to stake $clawd tokens for rewards and governance rights.
 *   **`claim_rewards`**: Allows users to claim their staking and data submission rewards.
 
 ## 3. API Integration Strategy
@@ -62,7 +62,7 @@ The protocol will integrate with several external APIs to enhance its functional
 4.  **On-Chain Transaction:** The API gateway creates a `submit_data` transaction on the Solana blockchain, creating a `DataSubmission` account.
 5.  **Data Analysis:** The API gateway triggers a data analysis process using OpenAI and Google Vertex AI to assess the quality of the data.
 6.  **Validator Rating:** Validators can also rate the data, and their ratings are recorded on-chain.
-7.  **Reward Calculation:** Based on the quality scores, the protocol calculates the user's reward in $GENE tokens.
+7.  **Reward Calculation:** Based on the quality scores, the protocol calculates the user's reward in $clawd tokens.
 
 ## 5. Frontend and User Interface
 
@@ -72,7 +72,7 @@ The frontend will be a modern, responsive web application with the following fea
 *   **Glassmorphic UI:** A visually appealing interface with glassmorphism effects, using React and Tailwind CSS.
 *   **Data Submission Portal:** An intuitive interface for uploading and managing training data.
 *   **Model Marketplace:** A place for users to discover, explore, and interact with AI models.
-*   **Staking and Governance Dashboard:** A dashboard for staking $GENE tokens and participating in governance proposals.
+*   **Staking and Governance Dashboard:** A dashboard for staking $clawd tokens and participating in governance proposals.
 *   **User Authentication:** Secure user authentication using Firebase or a similar service.
 
 This system design provides a solid foundation for building the on-chain AI protocol. The next steps will involve setting up the development environment and starting to implement the core components of the system.

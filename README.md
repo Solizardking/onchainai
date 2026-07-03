@@ -9,7 +9,7 @@
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
 
-This isn't just a dApp; it's a **Biological Proof-of-Work** system where AI-generated genetic sequences are scored for biological utility and permanently anchored to the blockchain using the `$GENE` token.
+This isn't just a dApp; it's a **Biological Proof-of-Work** system where AI-generated genetic sequences are scored for biological utility and permanently anchored to the blockchain using the `$clawd` token.
 
 ---
 
@@ -99,7 +99,7 @@ Traditional bioinformatics is siloed. Biological data is often unverified, and A
 The **Biological Intelligence Protocol** solves this by:
 1.  **DeSci (Decentralized Science)**: Open-sourcing the generation of genetic intelligence.
 2.  **Immutability**: Ensuring that AI "hallucinations" in biology are tracked, hashed, and attested on-chain to prevent data poisoning.
-3.  **Autonomous Life**: Providing the foundational "genetic code" for future TEE-secured AI agents that live and evolve on the blockchain using the `$GENE` utility token.
+3.  **Autonomous Life**: Providing the foundational "genetic code" for future TEE-secured AI agents that live and evolve on the blockchain using the `$clawd` utility token.
 
 **We are writing the source code for the future of synthetic life.**
 
