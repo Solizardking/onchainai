@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Progress } from '@/components/ui/progress'
+import { CLAWD_SYMBOL } from '@/lib/constants'
 
 const Dashboard = () => {
   const [stats, setStats] = useState(null)
@@ -212,7 +213,7 @@ const Dashboard = () => {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">$clawd Rewards</CardTitle>
+            <CardTitle className="text-sm font-medium">{CLAWD_SYMBOL} Rewards</CardTitle>
             <Coins className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
