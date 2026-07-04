@@ -12,4 +12,5 @@ pandas==2.2.0
 numpy<2.0.0
 google-generativeai==0.3.2
 gunicorn==21.2.0
-psycopg2-binary==2.9.9
+# psycopg2-binary is incompatible with Python 3.13; use psycopg v3 instead
+psycopg[binary]==3.2.1

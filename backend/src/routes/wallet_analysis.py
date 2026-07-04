@@ -11,13 +11,10 @@ import google.generativeai as genai
 
 wallet_analysis_bp = Blueprint("wallet_analysis", __name__)
 
-# Configure Google AI
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
-model = genai.GenerativeModel("gemini-1.5-flash")
-
 # Helius Configuration
 HELIUS_RPC_URL = os.getenv("HELIUS_RPC_URL")
 HELIUS_API_KEY = os.getenv("HELIUS_API_KEY")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 
 class HeliusDASClient:
@@ -99,6 +96,17 @@ class WalletAnalyzer:
 
     def __init__(self, helius_client: HeliusDASClient):
         self.helius = helius_client
+        self._genai_model = None
+
+    def _get_genai_model(self):
+        """Lazily initialize the Google AI model, returning None if GOOGLE_API_KEY is not set."""
+        if self._genai_model is None and GOOGLE_API_KEY:
+            try:
+                genai.configure(api_key=GOOGLE_API_KEY)
+                self._genai_model = genai.GenerativeModel("gemini-1.5-flash")
+            except Exception as e:
+                print(f"Failed to configure Google AI: {e}")
+        return self._genai_model
 
     def analyze_wallet(self, wallet_address: str) -> Dict[str, Any]:
         """Perform comprehensive wallet analysis"""
@@ -240,6 +248,15 @@ class WalletAnalyzer:
         self, wallet_address: str, analysis: Dict[str, Any]
     ) -> Dict[str, Any]:
         """Generate AI-powered insights using Google Gemini"""
+        genai_model = self._get_genai_model()
+        if genai_model is None:
+            return {
+                "summary": "AI analysis unavailable: GOOGLE_API_KEY not configured",
+                "generated_at": "now",
+                "model": "none",
+                "error": True,
+            }
+
         try:
             # Prepare summary for AI
             prompt = f"""
@@ -269,7 +286,7 @@ class WalletAnalyzer:
             Keep the response concise and actionable.
             """
 
-            response = model.generate_content(prompt)
+            response = genai_model.generate_content(prompt)
 
             return {
                 "summary": response.text,
@@ -307,9 +324,25 @@ class WalletAnalyzer:
         return "\n".join(lines)
 
 
-# Initialize clients
-helius_client = HeliusDASClient(HELIUS_RPC_URL, HELIUS_API_KEY)
-wallet_analyzer = WalletAnalyzer(helius_client)
+# Lazy initialization: create client instances only when a request comes in
+_helius_client = None
+_wallet_analyzer = None
+
+
+def _get_helius_client():
+    global _helius_client
+    if _helius_client is None and HELIUS_RPC_URL and HELIUS_API_KEY:
+        _helius_client = HeliusDASClient(HELIUS_RPC_URL, HELIUS_API_KEY)
+    return _helius_client
+
+
+def _get_wallet_analyzer():
+    global _wallet_analyzer
+    if _wallet_analyzer is None:
+        hc = _get_helius_client()
+        if hc:
+            _wallet_analyzer = WalletAnalyzer(hc)
+    return _wallet_analyzer
 
 
 @wallet_analysis_bp.route("/analyze", methods=["POST"])
@@ -322,6 +355,10 @@ def analyze_wallet():
         "wallet_address": "string"
     }
     """
+    analyzer = _get_wallet_analyzer()
+    if analyzer is None:
+        return jsonify({"success": False, "error": "Wallet analysis unavailable: HELIUS_RPC_URL and HELIUS_API_KEY must be configured"}), 503
+
     try:
         data = request.get_json()
         wallet_address = data.get("wallet_address")
@@ -333,7 +370,7 @@ def analyze_wallet():
             )
 
         # Perform analysis
-        result = wallet_analyzer.analyze_wallet(wallet_address)
+        result = analyzer.analyze_wallet(wallet_address)
 
         return jsonify(result), 200 if result["success"] else 500
 
@@ -344,8 +381,12 @@ def analyze_wallet():
 @wallet_analysis_bp.route("/assets/<wallet_address>", methods=["GET"])
 def get_wallet_assets(wallet_address: str):
     """Get all assets for a wallet address"""
+    hc = _get_helius_client()
+    if hc is None:
+        return jsonify({"success": False, "error": "Helius client unavailable: HELIUS_RPC_URL and HELIUS_API_KEY must be configured"}), 503
+
     try:
-        assets = helius_client.get_assets_by_owner(wallet_address)
+        assets = hc.get_assets_by_owner(wallet_address)
 
         return (
             jsonify(
@@ -361,8 +402,12 @@ def get_wallet_assets(wallet_address: str):
 @wallet_analysis_bp.route("/tokens/<wallet_address>", methods=["GET"])
 def get_wallet_tokens(wallet_address: str):
     """Get all token accounts for a wallet address"""
+    hc = _get_helius_client()
+    if hc is None:
+        return jsonify({"success": False, "error": "Helius client unavailable: HELIUS_RPC_URL and HELIUS_API_KEY must be configured"}), 503
+
     try:
-        tokens = helius_client.get_token_accounts(wallet_address)
+        tokens = hc.get_token_accounts(wallet_address)
 
         return (
             jsonify(
@@ -404,7 +449,11 @@ def get_asset_details():
                 400,
             )
 
-        assets = helius_client.get_asset_batch(asset_ids)
+        hc = _get_helius_client()
+        if hc is None:
+            return jsonify({"success": False, "error": "Helius client unavailable: HELIUS_RPC_URL and HELIUS_API_KEY must be configured"}), 503
+
+        assets = hc.get_asset_batch(asset_ids)
 
         return jsonify({"success": True, "assets": assets}), 200
 
