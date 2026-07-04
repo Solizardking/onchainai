@@ -2,6 +2,7 @@ import os
 import json
 from flask import Blueprint, request, jsonify, current_app
 from src.ai_integration import AIIntegrationService
+from src.zk_router_client import ZKRouterClient, ZKRouterError
 from src.models.data_submission import ModelRegistryModel, InferenceRequestModel, db
 from datetime import datetime
 import asyncio
@@ -19,6 +20,10 @@ def get_ai_service():
         google_vertex_api_key=os.getenv("GOOGLE_VERTEX_API_KEY", ""),
         wandb_api_key=os.getenv("WANDB_API_KEY", ""),
         helius_api_key=os.getenv("HELIUS_API_KEY", ""),
+        zk_router_enabled=os.getenv("ZK_ROUTER_ENABLED", "true").lower() != "false",
+        zk_router_base_url=os.getenv("ZK_ROUTER_BASE_URL") or None,
+        zk_router_api_key=os.getenv("ZK_ROUTER_API_KEY") or None,
+        zk_router_model=os.getenv("ZK_ROUTER_MODEL") or None,
     )
 
 
@@ -357,6 +362,91 @@ def analyze_document():
         return jsonify({"error": "Internal server error"}), 500
 
 
+@ai_bp.route("/chat", methods=["POST"])
+def chat():
+    """Talk to the default AI bot. Works out of the box: no API key, no
+    signup, no credit card — powered by the zkrouter free-model router.
+    """
+    try:
+        data = request.get_json(silent=True) or {}
+        message = (data.get("message") or "").strip()
+        if not message:
+            return jsonify({"error": "Missing required field: message"}), 400
+
+        history = data.get("history") or []
+        system_prompt = data.get(
+            "system_prompt",
+            "You are the on-chain AI assistant for the Biological Intelligence "
+            "Protocol. Be concise and helpful.",
+        )
+
+        messages = [{"role": "system", "content": system_prompt}]
+        for turn in history[-20:]:
+            role = turn.get("role")
+            content = turn.get("content")
+            if role in ("user", "assistant") and content:
+                messages.append({"role": role, "content": content})
+        messages.append({"role": "user", "content": message})
+
+        ai_service = get_ai_service()
+        result = ai_service.chat_completion(
+            messages=messages,
+            temperature=data.get("temperature", 0.5),
+            max_tokens=data.get("max_tokens", 800),
+        )
+
+        return jsonify(
+            {
+                "reply": result["content"],
+                "model": result["model"],
+                "provider": result["provider"],
+                "zk_receipt": result["receipt"],
+            }
+        )
+
+    except ZKRouterError as e:
+        current_app.logger.error(f"Chat inference failed: {str(e)}")
+        return jsonify({"error": str(e)}), 502
+    except Exception as e:
+        current_app.logger.error(f"Error in chat: {str(e)}")
+        return jsonify({"error": "Internal server error"}), 500
+
+
+@ai_bp.route("/router/status", methods=["GET"])
+def router_status():
+    """Report the status of the default free-model router (no secrets)."""
+    try:
+        enabled = os.getenv("ZK_ROUTER_ENABLED", "true").lower() != "false"
+        client = ZKRouterClient(
+            base_url=os.getenv("ZK_ROUTER_BASE_URL") or None,
+            model=os.getenv("ZK_ROUTER_MODEL") or None,
+        )
+
+        status = {
+            "enabled": enabled,
+            "base_url": client.base_url,
+            "default_model": client.model,
+            "requires_api_key": False,
+            "requires_signup": False,
+            "openai_fallback_configured": bool(os.getenv("OPENAI_API_KEY")),
+        }
+
+        if enabled:
+            try:
+                models = client.list_models()
+                status["models_reachable"] = True
+                status["model_count"] = len(models)
+            except ZKRouterError as e:
+                status["models_reachable"] = False
+                status["error"] = str(e)
+
+        return jsonify(status)
+
+    except Exception as e:
+        current_app.logger.error(f"Error getting router status: {str(e)}")
+        return jsonify({"error": "Internal server error"}), 500
+
+
 @ai_bp.route("/market-context", methods=["GET"])
 def get_market_context():
     """Get current Solana market context."""
@@ -450,17 +540,14 @@ def process_inference_async(request_id: int, model_type: str, input_data: str):
             confidence = analysis_result.confidence_score / 100
 
         elif model_type.lower() in ["text_generation", "textgeneration"]:
-            # Use OpenAI for text generation
-            import openai
-
-            response = openai.chat.completions.create(
-                model="gpt-3.5-turbo",
+            # Use the default free router for text generation
+            result = ai_service.chat_completion(
                 messages=[
                     {"role": "user", "content": f"Generate text based on: {input_data}"}
                 ],
                 max_tokens=150,
             )
-            prediction = response.choices[0].message.content
+            prediction = result["content"]
             confidence = 0.85
 
         elif model_type.lower() in ["document_understanding", "documentunderstanding"]:
