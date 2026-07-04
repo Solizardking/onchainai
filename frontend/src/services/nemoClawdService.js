@@ -1,6 +1,6 @@
 /* Nemo Clawd — Solana-native AI model frontend service */
-
-const BACKEND_URL = "http://localhost:5001/api";
+// Uses relative path /api so Vite proxy works in dev, same-origin in production
+const BACKEND_URL = "/api";
 
 export async function getNemoClawdStatus() {
   const response = await fetch(`${BACKEND_URL}/nemo-clawd/status`);

@@ -1,5 +1,6 @@
 
-const BACKEND_URL = "http://localhost:5001/api";
+// Uses relative path /api so Vite proxy works in dev, same-origin in production
+const BACKEND_URL = "/api";
 
 export async function sendChatMessage(message, history = []) {
   const response = await fetch(`${BACKEND_URL}/ai/chat`, {
