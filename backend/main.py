@@ -23,6 +23,7 @@ from src.routes.ai_inference import ai_bp
 from src.routes.wallet_analysis import wallet_analysis_bp
 from src.routes.dna import dna_bp
 from src.routes.nemo_clawd import nemo_bp
+from src.routes.openrouter_routes import or_bp
 
 app = Flask(__name__, static_folder=os.path.join(os.path.dirname(__file__), "static"))
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "asdf#FGSgvasgf$5$WGT")
@@ -44,6 +45,7 @@ app.register_blueprint(
     dna_bp, url_prefix="/api"
 )  # Route is /api/generate-dna per user spec
 app.register_blueprint(nemo_bp)  # Nemo Clawd at /api/nemo-clawd/*
+app.register_blueprint(or_bp)   # OpenRouter at /api/openrouter/*
 
 # Database — use PostgreSQL on Render, SQLite locally
 DATABASE_URL = os.getenv("DATABASE_URL", "")
