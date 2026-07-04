@@ -95,7 +95,7 @@ const DnaGenerator = () => {
             const simulatedTxId = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
             setTxId(simulatedTxId);
             addLog(`Transaction Confirmed! TX: ${simulatedTxId.substring(0, 20)}...`, 'success');
-            addLog("$GENE Tokens minted and awarded to biological researcher wallet.", 'success');
+            addLog("Biological data proof anchored on Solana devnet.", 'success');
 
             // Step 4: SAS Attestation
             addLog("Initializing Solana Attestation Service (SAS)...", 'info');
@@ -165,26 +165,6 @@ const DnaGenerator = () => {
                                 {status === NetworkStatus.IDLE || status === NetworkStatus.COMPLETED || status === NetworkStatus.ERROR ? 'GENERATE & SYNC ON-CHAIN' : 'PIPELINE ACTIVE...'}
                             </span>
                         </button>
-                    </div>
-
-                    <div className="bg-zinc-900/50 border border-emerald-900/30 rounded-2xl p-6 backdrop-blur-sm">
-                        <h2 className="text-emerald-500 font-mono text-sm uppercase mb-4 flex items-center">
-                            <Zap className="w-4 h-4 mr-2" />
-                            $GENE Launch Radar
-                        </h2>
-                        <div className="space-y-4">
-                            <div className="p-3 bg-black rounded-lg border border-emerald-900/20">
-                                <div className="text-[10px] text-emerald-900 uppercase">Incubation Status</div>
-                                <div className="text-sm font-bold text-emerald-50 tracking-tight flex items-center">
-                                    <span className="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
-                                    READY FOR LAUNCHPAD
-                                </div>
-                            </div>
-                            <div className="p-3 bg-black rounded-lg border border-emerald-900/20">
-                                <div className="text-[10px] text-emerald-900 uppercase">Target Ticker</div>
-                                <div className="text-lg font-bold text-emerald-50 tracking-tighter italic">$GENE</div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -292,7 +272,7 @@ const DnaGenerator = () => {
                             <Award className="w-5 h-5 text-emerald-600 mt-1" />
                             <div>
                                 <h3 className="text-emerald-100 text-xs font-bold uppercase mb-1">Utility Incentive</h3>
-                                <p className="text-[10px] text-emerald-900 leading-tight">High-utility scores unlock bonus $GENE liquidity pool rewards.</p>
+                                <p className="text-[10px] text-emerald-900 leading-tight">High-utility scores unlock bonus liquidity pool rewards.</p>
                             </div>
                         </div>
                         <div className="bg-zinc-900/30 border border-emerald-900/20 p-4 rounded-xl flex items-start space-x-3">
