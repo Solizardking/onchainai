@@ -17,6 +17,7 @@ except Exception as e:
 from PIL import Image
 import io
 from src.solana_tools import SolanaTools
+from src.zk_router_client import ZKRouterClient, ZKRouterError
 
 
 class AIModelType(Enum):
@@ -62,6 +63,10 @@ class AIIntegrationService:
         wandb_api_key: str = None,
         helius_api_key: str = None,
         birdeye_api_key: str = None,
+        zk_router_enabled: bool = True,
+        zk_router_base_url: str = None,
+        zk_router_api_key: str = None,
+        zk_router_model: str = None,
     ):
         self.openai_api_key = openai_api_key
         self.google_api_key = google_api_key
@@ -79,12 +84,78 @@ class AIIntegrationService:
         if openai_api_key:
             openai.api_key = openai_api_key
 
+        # zkrouter is the default inference backend: no API key, no signup,
+        # no credit card required. OpenAI (if a key is configured) is used
+        # only as a fallback when the free router is unreachable.
+        self.zk_router: Optional[ZKRouterClient] = None
+        if zk_router_enabled:
+            self.zk_router = ZKRouterClient(
+                base_url=zk_router_base_url,
+                api_key=zk_router_api_key,
+                model=zk_router_model,
+            )
+
         # Initialize WandB if API key is provided
         if wandb_api_key and wandb:
             try:
                 wandb.login(key=wandb_api_key)
             except Exception as e:
                 print(f"WandB login failed: {e}")
+
+    def chat_completion(
+        self,
+        messages: List[Dict[str, Any]],
+        temperature: float = 0.3,
+        max_tokens: Optional[int] = None,
+        response_format: Optional[Dict[str, str]] = None,
+        model: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Run a chat completion through the default free router, falling back
+        to OpenAI only if the router is unavailable and a key is configured.
+
+        Returns: {"content", "model", "provider", "receipt"}
+        """
+        if self.zk_router is not None:
+            try:
+                result = self.zk_router.chat(
+                    messages,
+                    model=model,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    response_format=response_format,
+                )
+                return {
+                    "content": result["content"],
+                    "model": result["model"],
+                    "provider": "zkrouter",
+                    "receipt": result["receipt"],
+                }
+            except ZKRouterError as e:
+                print(f"zkrouter unavailable, falling back: {e}")
+
+        if self.openai_api_key:
+            kwargs: Dict[str, Any] = {
+                "model": model or "gpt-3.5-turbo",
+                "messages": messages,
+                "temperature": temperature,
+            }
+            if max_tokens:
+                kwargs["max_tokens"] = max_tokens
+            if response_format:
+                kwargs["response_format"] = response_format
+
+            response = openai.chat.completions.create(**kwargs)
+            return {
+                "content": response.choices[0].message.content,
+                "model": kwargs["model"],
+                "provider": "openai",
+                "receipt": None,
+            }
+
+        raise ZKRouterError(
+            "No inference backend available: zkrouter is disabled/unreachable "
+            "and no OPENAI_API_KEY is configured."
+        )
 
     def analyze_document_with_openai(
         self, content: str, content_type: str = "text"
@@ -123,8 +194,7 @@ class AIIntegrationService:
             }}
             """
 
-            response = openai.chat.completions.create(
-                model="gpt-4-turbo-preview",
+            result = self.chat_completion(
                 messages=[
                     {
                         "role": "system",
@@ -135,7 +205,7 @@ class AIIntegrationService:
                 response_format={"type": "json_object"},
             )
 
-            result_json = json.loads(response.choices[0].message.content)
+            result_json = json.loads(result["content"])
 
             return DocumentAnalysisResult(
                 content_type=content_type,
@@ -145,12 +215,16 @@ class AIIntegrationService:
                 topics=result_json.get("topics", []),
                 quality_assessment=result_json.get("quality_assessment", {}),
                 solana_relevance=float(result_json.get("solana_relevance", 0)),
-                metadata={"provider": "openai", "model": "gpt-4-turbo-preview"},
+                metadata={
+                    "provider": result["provider"],
+                    "model": result["model"],
+                    "zk_receipt": result["receipt"],
+                },
                 confidence_score=0.9,
             )
 
         except Exception as e:
-            print(f"OpenAI analysis failed: {e}")
+            print(f"Text analysis failed: {e}")
             return self._create_fallback_analysis(content, content_type)
 
     def analyze_document_with_google(
@@ -371,13 +445,12 @@ class AIIntegrationService:
             )
 
     def analyze_image_with_openai(self, image_data: bytes) -> DocumentAnalysisResult:
-        """Analyze image content using OpenAI GPT-4 Vision."""
+        """Analyze image content via the default vision-capable model."""
         try:
             # Convert image to base64
             base64_image = base64.b64encode(image_data).decode("utf-8")
 
-            response = openai.chat.completions.create(
-                model="gpt-4-vision-preview",
+            result = self.chat_completion(
                 messages=[
                     {
                         "role": "user",
@@ -391,7 +464,7 @@ class AIIntegrationService:
                                 - Relevance to Solana/blockchain/crypto
                                 - Quality assessment
                                 - Potential use cases for AI training
-                                
+
                                 Format as JSON with the same structure as document analysis.""",
                             },
                             {
@@ -405,9 +478,10 @@ class AIIntegrationService:
                 ],
                 max_tokens=1500,
                 temperature=0.3,
+                model="gpt-4-vision-preview" if not self.zk_router else None,
             )
 
-            analysis_text = response.choices[0].message.content
+            analysis_text = result["content"]
 
             # Parse JSON response similar to document analysis
             try:
@@ -521,8 +595,7 @@ class AIIntegrationService:
             }}
             """
 
-            response = openai.chat.completions.create(
-                model="gpt-4",
+            result = self.chat_completion(
                 messages=[
                     {
                         "role": "system",
@@ -532,9 +605,10 @@ class AIIntegrationService:
                 ],
                 temperature=0.2,
                 max_tokens=1500,
+                model="gpt-4" if not self.zk_router else None,
             )
 
-            assessment_text = response.choices[0].message.content
+            assessment_text = result["content"]
 
             try:
                 start_idx = assessment_text.find("{")

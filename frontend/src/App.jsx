@@ -14,6 +14,7 @@ import Analytics from './components/Analytics'
 import DocumentUploadStation from './components/DocumentUploadStation'
 import TriggerDashboard from './components/TriggerDashboard'
 import DnaGenerator from './components/DnaGenerator'
+import AIChat from './components/AIChat'
 import Footer from './components/Footer'
 
 function App() {
@@ -98,6 +99,10 @@ function App() {
               >
                 <AIModels />
               </motion.div>
+            } />
+
+            <Route path="/chat" element={
+              <AIChat />
             } />
 
             <Route path="/analytics" element={

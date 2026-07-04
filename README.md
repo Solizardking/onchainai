@@ -15,6 +15,22 @@ This isn't just a dApp; it's a **Biological Proof-of-Work** system where AI-gene
 
 ## 🚀 Revolutionary Core Features
 
+### 🤖 0. Zero-Config AI Bot (Default: Free, No-Auth Router)
+Every AI feature in this protocol — the chat bot, document analysis, value
+assessment — runs out of the box with **no API key, no signup, and no
+credit card**. The default inference backend is [`zkrouter`](https://clawdrouter-zk.fly.dev),
+a free-model router:
+- **110 total models, 26 on the free tier** (verified 2026-07-03).
+- **No API key required**: local-auth mode accepts any non-empty bearer token.
+- **`zkrouter/auto`** picks the best cheap model per query automatically.
+- **ZK privacy receipts** are attached to every response for verifiability.
+- **Optional x402 paid upgrade** unlocks premium models — never required.
+- OpenAI/Google keys, if set, are used only as an optional fallback.
+
+Try it immediately at `POST /api/ai/chat` or the `/chat` page in the frontend.
+See [`CONSTITUTION.md`](./CONSTITUTION.md) for the principles behind why the
+free, sovereign path is the default and every paid path is opt-in.
+
 ### 🧠 1. Live NVIDIA NGC Inference (Evo2-40b)
 Powered by the state-of-the-art **Evo2-40b** model, the protocol performs real-time nucleotide sequence "hallucinations." 
 - **Predictive Sequencing**: Generates biologically plausible continuations of genetic seeds.
@@ -67,11 +83,15 @@ Protocol documentation and mission-critical whitepapers are hosted on **Cloudfla
 ## ⚡ Quick Start
 
 ### 1. Prerequisite Configuration
-Create a `.env` in the `backend/` directory:
+The AI bot and document analysis work with **zero configuration** — the
+default `zkrouter` backend needs no key. Optionally, create a `.env` in the
+`backend/` directory (see `backend/.env.example`) to add DNA generation or
+paid-model fallbacks:
 ```env
-NVIDIA_API_KEY=nvapi-... # Your NGC API Key
+NVIDIA_API_KEY=nvapi-... # Your NGC API Key (only needed for /generate-dna)
 SOLANA_RPC_URL=https://api.devnet.solana.com
 CLOUDFLARE_S3_API_URL=https://...r2.dev
+# OPENAI_API_KEY=sk-...   # optional fallback, not required
 ```
 
 ### 2. Launch the Backend

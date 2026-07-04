@@ -12,7 +12,8 @@ import {
   BarChart3,
   Home,
   Zap,
-  Dna
+  Dna,
+  MessageSquare
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -28,6 +29,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
     { name: 'Dashboard', href: '/dashboard', icon: Database },
     { name: 'Triggers', href: '/triggers', icon: Zap },
     { name: 'DNA', href: '/dna', icon: Dna },
+    { name: 'AI Chat', href: '/chat', icon: MessageSquare },
     { name: 'AI Models', href: '/models', icon: Brain },
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
   ]
