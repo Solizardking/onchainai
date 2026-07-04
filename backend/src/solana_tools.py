@@ -6,11 +6,11 @@ from typing import Dict, Any, Optional
 class SolanaTools:
     def __init__(self, helius_api_key: str, birdeye_api_key: str = None):
         self.helius_api_key = helius_api_key
-        # Use a public Birdeye key or the provided one if available.
-        # Note: Birdeye often requires headers correctly set.
         self.birdeye_api_key = birdeye_api_key
-        self.helius_rpc_url = (
-            f"https://mainnet.helius-rpc.com/?api-key={helius_api_key}"
+        # Use devnet by default, fallback to mainnet
+        self.helius_rpc_url = os.getenv(
+            "HELIUS_RPC_URL",
+            f"https://devnet.helius-rpc.com/?api-key={helius_api_key}",
         )
 
     def get_token_price(self, token_address: str) -> Dict[str, Any]:
@@ -50,7 +50,6 @@ class SolanaTools:
             response = requests.post(self.helius_rpc_url, json=payload)
             if response.status_code == 200:
                 result = response.json().get("result", {})
-                # Summarize to save tokens
                 items = result.get("items", [])
                 summary = [
                     {
@@ -58,7 +57,7 @@ class SolanaTools:
                         "name": item.get("content", {}).get("metadata", {}).get("name"),
                         "symbol": item.get("token_info", {}).get("symbol"),
                     }
-                    for item in items[:5]  # Limit to 5
+                    for item in items[:5]
                 ]
                 return {"total": result.get("total"), "items": summary}
             return {"error": f"Helius API error: {response.text}"}

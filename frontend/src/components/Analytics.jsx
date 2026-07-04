@@ -259,8 +259,8 @@ const Analytics = () => {
                 <Tooltip 
                   labelFormatter={(value) => formatDate(value)}
                   formatter={(value, name) => [
-                    name === 'submissions' ? value : name === 'quality' ? `${value}%` : `🧬${value}`,
-                    name === 'submissions' ? 'Submissions' : name === 'quality' ? 'Quality' : '🧬 Rewards'
+                    name === 'submissions' ? value : name === 'quality' ? `${value}%` : `?${value}`,
+                    name === 'submissions' ? 'Submissions' : name === 'quality' ? 'Quality' : '? Rewards'
                   ]}
                 />
                 <Area 
@@ -350,8 +350,8 @@ const Analytics = () => {
                       <Tooltip 
                         labelFormatter={(value) => formatDate(value)}
                         formatter={(value, name) => [
-                          name === 'rewards' ? `🧬${value.toLocaleString()}` : value,
-                          name === 'rewards' ? '🧬 Rewards' : 'Validators'
+                          name === 'rewards' ? `?${value.toLocaleString()}` : value,
+                          name === 'rewards' ? '? Rewards' : 'Validators'
                         ]}
                       />
                       <Legend />
@@ -417,7 +417,7 @@ const Analytics = () => {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-medium">🧬{performer.rewards.toLocaleString()}</div>
+                        <div className="font-medium">?{performer.rewards.toLocaleString()}</div>
                         <div className="text-sm text-muted-foreground">
                           {performer.quality}% avg quality
                         </div>

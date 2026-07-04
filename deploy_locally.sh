@@ -1,48 +1,47 @@
 #!/bin/bash
 
-# Kill any existing processes (rough cleanup)
-pkill -f solana-test-validator
-pkill -f "python backend/main.py"
-pkill -f "vite"
-
-# Start Solana Test Validator
-echo "Starting Solana Test Validator..."
-solana-test-validator > solana.log 2>&1 &
-echo "Waiting for validator to start..."
-sleep 5
-
-# Build and Deploy Anchor Program
-echo "Building and Deploying Anchor Program..."
-cd solana-ai-inference
-anchor build
-anchor deploy
-cd ..
+# Kill any existing processes
+pkill -f "python main.py" 2>/dev/null
+pkill -f "vite" 2>/dev/null
 
 # Start Backend
 echo "Starting Backend..."
 cd backend
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-# Create database directory if not exists
-mkdir -p src/database
-python main.py > ../backend.log 2>&1 &
+if [ ! -d "venv" ]; then
+    python3 -m venv venv
+    ./venv/bin/pip install -r requirements.txt
+fi
+mkdir -p database
+# Ensure .env exists with Helius devnet RPC
+if [ ! -f ".env" ]; then
+    cat > .env << 'ENVEOF'
+HELIUS_RPC_URL=https://devnet.helius-rpc.com/?api-key=db05afdb-630a-420b-819f-2041776b67ce
+HELIUS_API_KEY=db05afdb-630a-420b-819f-2041776b67ce
+SECRET_KEY=dev-secret-key-change-in-prod
+CORS_ORIGINS=http://localhost:3000,http://localhost:5173
+PORT=5001
+FLASK_DEBUG=true
+ENVEOF
+fi
+./venv/bin/python main.py &
 BACKEND_PID=$!
+echo "Backend starting on port 5001 (PID: $BACKEND_PID)"
 cd ..
 
 # Start Frontend
 echo "Starting Frontend..."
 cd frontend
-npm install
+npm install 2>/dev/null
 npm run dev &
 FRONTEND_PID=$!
+echo "Frontend starting on port 5173 (PID: $FRONTEND_PID)"
 cd ..
 
-echo "Services started!"
-echo "Solana Validator logs: solana.log"
-echo "Backend logs: backend.log"
-echo "Frontend running on http://localhost:5173"
-echo "Press Ctrl+C to stop all services."
-
-# Wait for user to exit
-wait $FRONTEND_PID $BACKEND_PID
+echo ""
+echo "============================================"
+echo "  Both services starting..."
+echo "  Frontend: http://localhost:5173"
+echo "  Backend:  http://localhost:5001"
+echo "  Devnet RPC: Helius (configured)"
+echo "  Inference Token: sX3EVd2SgwhA8eRYswVEDer1FXXbF15efmPpboNHnD4"
+echo "============================================"

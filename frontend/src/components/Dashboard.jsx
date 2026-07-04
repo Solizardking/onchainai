@@ -59,7 +59,7 @@ const Dashboard = () => {
         submitter_address: 'AJu9...VTM8',
         data_type: 'pdf',
         quality_score: 92.5,
-        gene_reward: 1850,
+        reward: 1850,
         tier: 'Diamond',
         validated: true,
         submitted_at: '2024-01-15T10:30:00Z',
@@ -71,7 +71,7 @@ const Dashboard = () => {
         submitter_address: 'BKv8...XYZ9',
         data_type: 'json',
         quality_score: 85.2,
-        gene_reward: 1420,
+        reward: 1420,
         tier: 'Gold',
         validated: true,
         submitted_at: '2024-01-14T15:45:00Z',
@@ -83,7 +83,7 @@ const Dashboard = () => {
         submitter_address: 'CL9m...ABC1',
         data_type: 'csv',
         quality_score: 78.9,
-        gene_reward: 1180,
+        reward: 1180,
         tier: 'Silver',
         validated: false,
         submitted_at: '2024-01-14T09:20:00Z',
@@ -95,7 +95,7 @@ const Dashboard = () => {
         submitter_address: 'DM4n...DEF2',
         data_type: 'image',
         quality_score: 71.3,
-        gene_reward: 890,
+        reward: 890,
         tier: 'Silver',
         validated: true,
         submitted_at: '2024-01-13T14:10:00Z',
@@ -107,7 +107,7 @@ const Dashboard = () => {
         submitter_address: 'EN5o...GHI3',
         data_type: 'text',
         quality_score: 66.7,
-        gene_reward: 720,
+        reward: 720,
         tier: 'Bronze',
         validated: true,
         submitted_at: '2024-01-13T11:30:00Z',
@@ -217,7 +217,7 @@ const Dashboard = () => {
             <Coins className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">🧬{(stats.total_rewards_distributed / 1000000).toFixed(1)}M</div>
+            <div className="text-2xl font-bold">?{(stats.total_rewards_distributed / 1000000).toFixed(1)}M</div>
             <p className="text-xs text-muted-foreground">
               <span className="text-green-600">+23%</span> from last month
             </p>
@@ -384,7 +384,7 @@ const Dashboard = () => {
                           Quality: {submission.quality_score}%
                         </div>
                         <div className="text-sm text-emerald-600 font-medium">
-                          🧬{submission.gene_reward}
+                          ?{submission.reward}
                         </div>
                       </div>
 
