@@ -25,7 +25,14 @@ const AIChat = () => {
   }, [])
 
   useEffect(() => {
-    scrollRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Only auto-scroll on new messages, not on every render
+    if (scrollRef.current) {
+      const el = scrollRef.current.parentElement
+      // Only scroll if user is near the bottom (within 100px)
+      if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 100) {
+        scrollRef.current.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
   }, [messages, loading])
 
   const handleSend = async () => {
@@ -88,7 +95,7 @@ const AIChat = () => {
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex-1 overflow-y-auto space-y-4">
+        <CardContent className="flex-1 overflow-y-auto space-y-4 overscroll-behavior: contain" style={{ scrollbarGutter: 'stable' }}>
           {messages.map((msg, i) => (
             <div
               key={i}
