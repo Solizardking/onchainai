@@ -21,6 +21,8 @@ SECRET_KEY=dev-secret-key-change-in-prod
 CORS_ORIGINS=http://localhost:3000,http://localhost:5173
 PORT=5001
 FLASK_DEBUG=true
+# NVIDIA API key for DNA generation (replace with real key for production)
+NVIDIA_API_KEY=nvapi-placeholder-key-for-dev-mode
 ENVEOF
 fi
 ./venv/bin/python main.py &

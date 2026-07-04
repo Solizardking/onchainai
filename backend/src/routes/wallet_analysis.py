@@ -6,8 +6,8 @@ Analyzes Solana wallets with comprehensive on-chain data
 import os
 import requests
 from flask import Blueprint, request, jsonify
-from typing import Dict, List, Any
-import google.generativeai as genai
+from typing import Dict, List, Any, Optional
+import google.genai as genai
 
 wallet_analysis_bp = Blueprint("wallet_analysis", __name__)
 
@@ -96,17 +96,16 @@ class WalletAnalyzer:
 
     def __init__(self, helius_client: HeliusDASClient):
         self.helius = helius_client
-        self._genai_model = None
+        self._genai_client = None
 
-    def _get_genai_model(self):
-        """Lazily initialize the Google AI model, returning None if GOOGLE_API_KEY is not set."""
-        if self._genai_model is None and GOOGLE_API_KEY:
+    def _get_genai_client(self):
+        """Lazily initialize the Google AI client, returning None if GOOGLE_API_KEY is not set."""
+        if self._genai_client is None and GOOGLE_API_KEY:
             try:
-                genai.configure(api_key=GOOGLE_API_KEY)
-                self._genai_model = genai.GenerativeModel("gemini-1.5-flash")
+                self._genai_client = genai.Client(api_key=GOOGLE_API_KEY)
             except Exception as e:
-                print(f"Failed to configure Google AI: {e}")
-        return self._genai_model
+                print(f"Failed to configure Google AI client: {e}")
+        return self._genai_client
 
     def analyze_wallet(self, wallet_address: str) -> Dict[str, Any]:
         """Perform comprehensive wallet analysis"""
@@ -248,8 +247,8 @@ class WalletAnalyzer:
         self, wallet_address: str, analysis: Dict[str, Any]
     ) -> Dict[str, Any]:
         """Generate AI-powered insights using Google Gemini"""
-        genai_model = self._get_genai_model()
-        if genai_model is None:
+        client = self._get_genai_client()
+        if client is None:
             return {
                 "summary": "AI analysis unavailable: GOOGLE_API_KEY not configured",
                 "generated_at": "now",
@@ -286,7 +285,10 @@ class WalletAnalyzer:
             Keep the response concise and actionable.
             """
 
-            response = genai_model.generate_content(prompt)
+            response = client.models.generate_content(
+                model="gemini-1.5-flash",
+                contents=prompt,
+            )
 
             return {
                 "summary": response.text,

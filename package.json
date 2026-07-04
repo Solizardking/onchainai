@@ -7,6 +7,7 @@
         "frontend"
     ],
     "scripts": {
+        "dev": "bash deploy_locally.sh",
         "dev:frontend": "cd frontend && npm run dev",
         "dev:backend": "cd backend && python main.py",
         "build:frontend": "cd frontend && npm run build",
