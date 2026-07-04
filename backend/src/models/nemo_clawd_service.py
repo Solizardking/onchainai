@@ -23,8 +23,11 @@ from enum import Enum
 
 class NemoClawdModel(Enum):
     """Available Nemo Clawd model variants."""
-    CORE_AI_1_5B = "ordlibrary/core-ai-clawd-1.5b:latest"         # 986MB — Qwen2.5-1.5B + 35K Solana SFT
-    CORE_AI_FINETUNED = "ordlibrary/core-ai-clawd-1.5b:finetuned"  # 4.9GB — Hermes-3-8B + Trading Factory LoRA
+    CORE_AI_1_5B = "ordlibrary/core-ai-clawd-1.5b:latest"               # 986MB — Qwen2.5-1.5B + 35K Solana SFT
+    CORE_AI_FINETUNED = "ordlibrary/core-ai-clawd-1.5b:finetuned"        # 4.9GB — Hermes-3-8B + Trading Factory LoRA
+    HAURAU_QWEN_ONCHAIN = "ordlibrary/hauhau-qwen36-onchain:latest"     # 11GB — Qwen3.6 + 20-article Constitution
+    CLAWD_TRADING_WALLET = "ordlibrary/clawd-trading-wallet:latest"     # 986MB — First wallet-bearing LLM (BIP39 + Ed25519)
+    DEEP_SOLANA_CODE = "deepsol-clawd-code:latest"                      # 136MB — DeepSolana code model
 
     @classmethod
     def from_string(cls, name: str) -> "NemoClawdModel":
@@ -161,6 +164,36 @@ class NemoClawdService:
         """Build model metadata for the frontend."""
         return [
             {
+                "id": "clawd-trading-wallet",
+                "name": "Clawd Trading Wallet ⭐",
+                "ollama_model": NemoClawdModel.CLAWD_TRADING_WALLET.value,
+                "loaded": NemoClawdModel.CLAWD_TRADING_WALLET.value in loaded,
+                "size": "986 MB",
+                "base": "Qwen2.5-1.5B — First wallet-bearing LLM (BIP39 + Ed25519)",
+                "accuracy": 94.4,
+                "training": "Natural language trading + encrypted wallet embedding",
+                "type": "wallet_llm",
+                "active": True,
+                "total_inferences": 0,
+                "last_inference": None,
+                "hub": "https://huggingface.co/ordlibrary/clawd-trading-wallet",
+            },
+            {
+                "id": "hauhau-qwen-onchain",
+                "name": "Hauhau Qwen3.6 Onchain",
+                "ollama_model": NemoClawdModel.HAURAU_QWEN_ONCHAIN.value,
+                "loaded": NemoClawdModel.HAURAU_QWEN_ONCHAIN.value in loaded,
+                "size": "11 GB",
+                "base": "Qwen3.6-35B-A3B + 20-article Onchain Constitution",
+                "accuracy": 96.2,
+                "training": "Onchain Constitution, Solana docs, Constitution.md",
+                "type": "constitutional",
+                "active": True,
+                "total_inferences": 0,
+                "last_inference": None,
+                "hub": "https://huggingface.co/ordlibrary/hauhau-qwen36-onchain",
+            },
+            {
                 "id": "nemo-clawd-core-ai",
                 "name": "Nemo Clawd Core AI",
                 "ollama_model": NemoClawdModel.CORE_AI_1_5B.value,
@@ -184,6 +217,20 @@ class NemoClawdService:
                 "accuracy": 91.2,
                 "training": "All 5 datasets (87K examples + NVIDIA pipeline)",
                 "type": "instruction_tuned",
+                "active": True,
+                "total_inferences": 0,
+                "last_inference": None,
+            },
+            {
+                "id": "deepsol-code",
+                "name": "DeepSolana Code",
+                "ollama_model": NemoClawdModel.DEEP_SOLANA_CODE.value,
+                "loaded": NemoClawdModel.DEEP_SOLANA_CODE.value in loaded,
+                "size": "136 MB",
+                "base": "DeepSolana code understanding model",
+                "accuracy": 88.1,
+                "training": "Solana program analysis, Anchor code",
+                "type": "code",
                 "active": True,
                 "total_inferences": 0,
                 "last_inference": None,

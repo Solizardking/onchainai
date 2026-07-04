@@ -5,7 +5,7 @@ services:
     region: oregon
     plan: free
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && gunicorn main:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    startCommand: cd backend && gunicorn main:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --worker-class sync --access-logfile -
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
@@ -36,6 +36,8 @@ services:
         sync: false
       - key: NVIDIA_API_KEY
         sync: false
+      - key: ZK_ROUTER_ENABLED
+        value: "true"
       - key: CLOUDFLARE_S3_API_URL
         sync: false
       - key: CLOUDFLARE_S3_API
