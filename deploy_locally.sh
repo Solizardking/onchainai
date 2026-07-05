@@ -12,11 +12,13 @@ if [ ! -d "venv" ]; then
     ./venv/bin/pip install -r requirements.txt
 fi
 mkdir -p database
-# Ensure .env exists with Helius devnet RPC
+# Ensure .env exists with sane local defaults
 if [ ! -f ".env" ]; then
     cat > .env << 'ENVEOF'
-HELIUS_RPC_URL=https://devnet.helius-rpc.com/?api-key=db05afdb-630a-420b-819f-2041776b67ce
-HELIUS_API_KEY=db05afdb-630a-420b-819f-2041776b67ce
+# Get a free Helius API key at https://helius.dev, or leave blank to use
+# the public Solana devnet RPC (rate-limited).
+HELIUS_RPC_URL=https://api.devnet.solana.com
+HELIUS_API_KEY=
 SECRET_KEY=dev-secret-key-change-in-prod
 CORS_ORIGINS=http://localhost:3000,http://localhost:5173
 PORT=5001
