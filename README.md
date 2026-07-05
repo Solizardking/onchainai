@@ -72,10 +72,11 @@ Protocol documentation and mission-critical whitepapers are hosted on **Cloudfla
 │   ├── src/routes/data.py   # Biological Data Logic
 │   └── main.py             # Server Entry Point
 ├── frontend/               # Protocol Frontend (React + Vite)
-│   ├── sas-client/         # Custom Solana Attestation Service Client
-│   ├── components/         # Premium Cyberpunk UI Components
-│   └── services/           # AI & Attestation Service Layer
-└── static/docs/            # R2-mirrored Protocol Documentation
+│   └── src/
+│       ├── sas-client/     # Custom Solana Attestation Service Client
+│       ├── components/     # Premium Cyberpunk UI Components
+│       └── services/       # AI & Attestation Service Layer
+└── docs/                   # Protocol Documentation
 ```
 
 ---
@@ -105,7 +106,7 @@ python main.py
 
 ### 3. Launch the Agentic Bridge
 ```bash
-cd dna-protocol_-agentic-generator
+cd frontend
 npm install
 npm run dev
 ```

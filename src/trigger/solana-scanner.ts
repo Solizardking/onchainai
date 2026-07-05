@@ -2,7 +2,10 @@ import { logger, schedules } from "@trigger.dev/sdk/v3";
 import WebSocket from "ws";
 
 // Configuration
-const BIRDEYE_API_KEY = "85c9a78b768d4a83b3e84a041f229695"; // Provided by user
+const BIRDEYE_API_KEY = process.env.BIRDEYE_API_KEY;
+if (!BIRDEYE_API_KEY) {
+    throw new Error("BIRDEYE_API_KEY environment variable is required");
+}
 const BIRDEYE_WSS_URL = `wss://public-api.birdeye.so/socket/solana?x-api-key=${BIRDEYE_API_KEY}`;
 const SCAN_DURATION_MS = 10000; // Listen for 10 seconds per run
 
