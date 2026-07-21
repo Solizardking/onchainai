@@ -29,7 +29,7 @@
     "dependencies": {
         "@trigger.dev/sdk": "^4.3.3",
         "@types/ws": "^8.18.1",
-        "ws": "^8.19.0"
+        "ws": "^8.21.0"
     },
     "devDependencies": {
         "@trigger.dev/build": "^4.3.3"
