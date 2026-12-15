@@ -1,0 +1,7 @@
+name = "OnchainAIEvidence"
+version = "0.1.0"
+defaultTargets = ["OnchainAIEvidence"]
+
+[[lean_lib]]
+name = "OnchainAIEvidence"
+srcDir = "formal"

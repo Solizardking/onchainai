@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import InferenceVerifier from './InferenceVerifier'
 import { createReceipt, verifyReceipt, MAX_BYTES } from '../lib/evidence.mjs'
 
 export default function EvidenceWorkbench() {
@@ -61,6 +62,7 @@ export default function EvidenceWorkbench() {
         <p role="status" aria-live="polite" className="break-words text-sm">{busy ? 'Hashing artifact…' : status}</p>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">Scope: local byte integrity only. A matching hash does not prove authorship, model execution, scientific validity, Lean correctness, or an on-chain attestation. No wallet, signature, transaction or paid API is required.</p>
+      <InferenceVerifier />
     </section>
   )
 }

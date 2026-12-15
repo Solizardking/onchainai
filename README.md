@@ -45,6 +45,27 @@ declared model commitments are not independently checked. Nothing is signed, sub
 on-chain, or automatically stored beyond the current chat session. No inference correctness,
 authorship, SAS attestation or AXIOM/HADES certification is established.
 
+## Independent receipt checking and Lean policy candidate
+
+The `/evidence` page checks v1 inference envelopes by rebuilding the canonical
+record in fixed field order and recomputing its SHA-256. It can separately
+compare a user-provided trusted digest. A self-consistent envelope alone is not
+authenticated evidence.
+
+Offline CLI (Node 22, no dependencies):
+`node scripts/verify-inference.mjs receipt.json EXPECTED_SHA256`.
+Use `-` instead of the reference if none is available. Optionally append two
+files with exact request and reply bytes to check their commitments.
+Exit 0 indicates requested integrity checks match, 1 a mismatch, 2 invalid input.
+No successful exit implies certification or authenticated provenance.
+
+`formal/OnchainAIEvidence.lean` specifies abstract Boolean admission and
+certification gates, with six theorem declarations and axiom-report commands.
+Run `lake env lean formal/OnchainAIEvidence.lean` using the pinned toolchain.
+It is not a proof of SHA-256, JSON decoding, JS implementation refinement,
+model execution, or AXIOM/HADES integration. Kernel CI must pass before
+claiming the abstract policy is checked.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
