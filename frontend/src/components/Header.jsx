@@ -32,6 +32,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
     { name: 'AI Chat', href: '/chat', icon: MessageSquare },
     { name: 'AI Models', href: '/models', icon: Brain },
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
+    { name: 'Evidence', href: '/evidence', icon: Database },
   ]
 
   const connectWallet = async () => {
@@ -79,7 +80,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden xl:flex items-center space-x-1">
             {navigation.map((item) => {
               const isActive = location.pathname === item.href
               return (
@@ -119,7 +120,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               <div className="flex items-center space-x-2">
                 <Badge variant="secondary" className="hidden sm:flex">
                   <Wallet className="h-3 w-3 mr-1" />
-                  {formatAddress(walletAddress)}
+                  Demo: {formatAddress(walletAddress)}
                 </Badge>
                 <Button
                   variant="outline"
@@ -136,7 +137,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                 className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
               >
                 <Wallet className="h-4 w-4 mr-2" />
-                Connect Wallet
+                Demo Wallet
               </Button>
             )}
 
@@ -144,7 +145,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="xl:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? (
@@ -163,7 +164,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden border-t bg-background/95 backdrop-blur"
+            className="xl:hidden border-t bg-background/95 backdrop-blur"
           >
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => {
@@ -188,7 +189,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               {isWalletConnected ? (
                 <div className="px-3 py-2 space-y-2">
                   <div className="text-sm text-muted-foreground">
-                    Connected: {formatAddress(walletAddress)}
+                    Simulated: {formatAddress(walletAddress)}
                   </div>
                   <Button
                     variant="outline"
@@ -206,7 +207,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                     className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
                   >
                     <Wallet className="h-4 w-4 mr-2" />
-                    Connect Wallet
+                    Demo Wallet
                   </Button>
                 </div>
               )}

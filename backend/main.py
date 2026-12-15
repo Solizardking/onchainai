@@ -8,7 +8,7 @@ load_dotenv()
 # DON'T CHANGE THIS !!!
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from flask import Flask, send_from_directory
+from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from src.models.user import db
 from src.models.data_submission import (
@@ -59,6 +59,12 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 with app.app_context():
     db.create_all()
+
+
+@app.get("/api/health")
+def health():
+    """Process liveness only; does not assert downstream readiness."""
+    return jsonify({"status": "ok", "service": "onchainai", "scope": "liveness"})
 
 
 @app.route("/", defaults={"path": ""})

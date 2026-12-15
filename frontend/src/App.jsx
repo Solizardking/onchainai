@@ -16,6 +16,7 @@ import TriggerDashboard from './components/TriggerDashboard'
 import DnaGenerator from './components/DnaGenerator'
 import AIChat from './components/AIChat'
 import Footer from './components/Footer'
+import EvidenceWorkbench from './components/EvidenceWorkbench'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -100,6 +101,8 @@ function App() {
                 <AIModels />
               </motion.div>
             } />
+
+            <Route path="/evidence" element={<EvidenceWorkbench />} />
 
             <Route path="/chat" element={
               <AIChat />
