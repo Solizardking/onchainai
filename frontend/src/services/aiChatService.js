@@ -2,13 +2,16 @@
 // Uses relative path /api so Vite proxy works in dev, same-origin in production
 const BACKEND_URL = "/api";
 
-export async function sendChatMessage(message, history = []) {
+import { attachLocalEvidence } from "../lib/inferenceReceipt.mjs";
+
+export async function sendChatMessage(message, history = [], capture = null) {
+  const body = JSON.stringify({ message, history });
   const response = await fetch(`${BACKEND_URL}/ai/chat`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ message, history }),
+    body,
   });
 
   if (!response.ok) {
@@ -16,7 +19,7 @@ export async function sendChatMessage(message, history = []) {
     throw new Error(errorData.error || "Failed to reach AI router");
   }
 
-  return await response.json();
+  return attachLocalEvidence(await response.json(), "/api/ai/chat", body, capture);
 }
 
 export async function getRouterStatus() {
