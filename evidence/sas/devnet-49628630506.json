@@ -1,0 +1,57 @@
+{
+  "schema": "onchainai/sas-rehearsal-log-record/v1",
+  "source": {
+    "repository": "Solizardking/onchainai",
+    "commit": "37adbe2d06fd045c1253793a796b8a6f1665ffb0",
+    "runId": 49628630506,
+    "jobId": 152843269620,
+    "observedAt": "2026-12-15T19:33:39Z",
+    "sourceKind": "github-actions-log-transcription",
+    "omittedFields": [
+      "payerLamports"
+    ]
+  },
+  "result": {
+    "cluster": "devnet",
+    "scope": "synthetic-rehearsal-only",
+    "issuer": "EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe",
+    "program": "22zoJMtdu4tQc2PzL74ZUT7FrwgB1Udec8DdW4yw4BdG",
+    "accounts": [
+      "5GaSusExuVYJxWfTbPLpeA8cGcgUEtF95xv45CX8BcLH",
+      "AsfxTPq1QZf3PKWnT7a1Rw3ER7wbMQ5ibxtv6ycqzBM7",
+      "4oxjwREYmUxpqeZ1HD9jVGw3RrYsejzc11PRZByxPwbT"
+    ],
+    "passportSha256": "df09c24137b54728e128368a9bcbfddb40aa993a09eb81bbe8c46ae23bd803d1",
+    "requestSha256": "eb197a683ba77066746827c949523332d5a83065cd3fc389568707cc3435d7da",
+    "accountBytes": {
+      "credential": 91,
+      "schema": 161,
+      "attestation": 245
+    },
+    "transactionBytes": 623,
+    "signed": false,
+    "broadcast": false,
+    "certified": false,
+    "executionAuthorized": false,
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "estimatedLamports": 2273575,
+    "rentLamports": [
+      563925,
+      744175,
+      960475
+    ],
+    "feeLamports": 5000,
+    "slot": 533448487,
+    "expiry": 1797363817,
+    "unitsConsumed": 19533,
+    "simulationError": null,
+    "observation": {
+      "scope": "read-only-commitment-observation",
+      "certified": false,
+      "executionAuthorized": false,
+      "status": "COMMITMENT_MATCH",
+      "expiry": "1797363817"
+    },
+    "status": "SIMULATED_COMMITMENT_MATCH"
+  }
+}
