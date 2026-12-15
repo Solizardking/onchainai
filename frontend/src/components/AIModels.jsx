@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   Brain,
@@ -168,10 +169,7 @@ const AIModels = () => {
             Manage and monitor your AI models on the Solana network
           </p>
         </div>
-        <Button className="mt-4 sm:mt-0 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
-          <Plus className="h-4 w-4 mr-2" />
-          Register Model
-        </Button>
+        <Button asChild className="mt-4 sm:mt-0 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"><Link to="/model-manifest"><Plus className="h-4 w-4 mr-2" />Create Model Manifest</Link></Button>
       </motion.div>
 
       {/* Stats Cards */}

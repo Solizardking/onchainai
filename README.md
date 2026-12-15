@@ -14,11 +14,22 @@ or request a transaction. A matching receipt establishes only byte integrity,
 not authorship, inference correctness, scientific validity, or chain finality.
 
 Run the dependency-free regression tests with Node 22:
-`node --test frontend/tests/evidence.test.mjs`.
+`node --test frontend/tests/*.test.mjs`.
 The Flask process liveness endpoint is `GET /api/health`; it is not a readiness
-check for model providers or chain services. The legacy header wallet is a
-simulation, not a connected wallet. AXIOM, HADES and on-chain receipt admission
+check for model providers or chain services. The header supports explicitly initiated, address-only Phantom/Solflare wallet connections; no signatures or transactions are requested. This is not authenticated identity. AXIOM, HADES and on-chain receipt admission
 are future integration milestones, not active certifications.
+
+## Model provenance
+
+Open `/model-manifest` to commit a Hugging Face model pinned to a 40-character
+repository commit, or an Ollama model pinned to its manifest digest. The v1
+manifest records source, model, revision, relative artifact path, byte length,
+user-supplied SHA-256 and runtime identifier. The receipt hashes UTF-8 compact
+JSON with the fixed field order emitted by the builder, not the pretty-printed
+download envelope. No remote weights are fetched, validated or registered.
+The wallet connector is independent of this unsigned local artifact.
+No SAS attestation, authenticated identity, inference proof or certification is
+claimed by this milestone.
 
 ## 🌌 The Vision
 
