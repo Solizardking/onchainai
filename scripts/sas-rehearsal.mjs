@@ -1,8 +1,7 @@
 import { Connection, PublicKey, SystemProgram } from '@solana/web3.js'
 import { buildRehearsal } from './lib/sas-rehearsal.mjs'
 import { compareAccounts } from './lib/sas-passport.mjs'
-const RPC='https://api.devnet.solana.com'
-const GENESIS='EtWTRABZaYq6iMfeYKouRu166VU2xqa1'
+import { DEVNET_RPC, assertDevnet } from './lib/devnet-network.mjs'
 try {
   const [mode,issuer,...extra]=process.argv.slice(2)
   if(!['plan','simulate'].includes(mode)||!issuer||extra.length)throw new Error('Usage: node scripts/sas-rehearsal.mjs plan|simulate DEDICATED_DEVNET_ISSUER')
@@ -15,8 +14,8 @@ try {
     signed:false,broadcast:false,certified:false,executionAuthorized:false}
   if(mode==='plan')console.log(JSON.stringify({...summary,status:'OFFLINE_PLAN_ONLY'},null,2))
   else {
-    const connection=new Connection(RPC,'finalized')
-    if(await connection.getGenesisHash()!==GENESIS)throw new Error('Unexpected devnet genesis')
+    const connection=new Connection(DEVNET_RPC,'finalized')
+    const genesisHash=await assertDevnet(connection)
     const snapshot=await connection.getMultipleAccountsInfoAndContext([r.plan.issuer,r.plan.program,...addresses],{commitment:'finalized'})
     const [payer,program,...existing]=snapshot.value
     if(!payer||payer.executable||!payer.owner.equals(SystemProgram.programId)||payer.data.length!==0)throw new Error('Dedicated funded system account required')
@@ -33,7 +32,7 @@ try {
     const estimatedLamports=rents.reduce((a,b)=>a+b,fee)
     const cost={estimatedLamports,rentLamports:rents,feeLamports:fee,payerLamports:payer.lamports}
     if(payer.lamports<estimatedLamports) {
-      console.log(JSON.stringify({...summary,...cost,status:'INSUFFICIENT_SIMULATION_BALANCE'},null,2));process.exitCode=1
+      console.log(JSON.stringify({...summary,genesisHash,...cost,status:'INSUFFICIENT_SIMULATION_BALANCE'},null,2));process.exitCode=1
     } else {
       if(r.transaction.signatures.some(s=>s.some(b=>b!==0)))throw new Error('Unexpected signature')
       const result=await connection.simulateTransaction(r.transaction,{sigVerify:false,replaceRecentBlockhash:true,commitment:'finalized',minContextSlot:slot,
@@ -49,7 +48,7 @@ try {
         if(simulatedTime!==null)observation=compareAccounts(r.plan,accounts,simulatedTime)
       }
       const success=result.value.err===null&&observation?.status==='COMMITMENT_MATCH'
-      console.log(JSON.stringify({...summary,...cost,slot:result.context.slot,expiry:r.expiry,unitsConsumed:result.value.unitsConsumed??null,
+      console.log(JSON.stringify({...summary,genesisHash,...cost,slot:result.context.slot,expiry:r.expiry,unitsConsumed:result.value.unitsConsumed??null,
         simulationError:result.value.err,observation,status:success?'SIMULATED_COMMITMENT_MATCH':'SIMULATION_NOT_VERIFIED'},null,2))
       if(!success)process.exitCode=1
     }

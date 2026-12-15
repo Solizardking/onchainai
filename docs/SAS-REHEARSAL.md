@@ -38,3 +38,14 @@ be supplied. The workflow has read-only repository permissions, no wallet
 credentials, and invokes the existing simulation-only CLI with synthetic data.
 A failed or incomplete simulation is not deployment evidence. There is no
 scheduled or automatic network simulation.
+
+## Network identity correction
+
+Run 49627955055 failed before simulation because the code compared the RPC
+full genesis hash against the shortened CAIP-2 reference. Both SAS CLIs now
+share a strict full-hash check against
+`EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG` (see
+https://edge.docs.solanalabs.com/clusters/available). The actual RPC value
+from the failed run was not logged. The corrected run will report the verified
+hash on completed simulation results and bounded diagnostics on mismatch.
+No fallback to mainnet or truncated prefix matching is allowed.
