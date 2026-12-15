@@ -110,6 +110,12 @@ read-only devnet account comparison. The proposed schema binds two digest
 references without publishing raw model or inference data. No schema or
 attestation has been created, and no transaction or execution is authorized.
 
+## Unsigned SAS rehearsal
+
+See [rehearsal instructions](docs/SAS-REHEARSAL.md) for a synthetic,
+simulation-only credential/schema/attestation workflow with offline SDK tests.
+No issuer or actual deployment is assumed.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
