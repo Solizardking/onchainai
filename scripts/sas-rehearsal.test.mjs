@@ -23,3 +23,15 @@ test('invalid issuer and expiry rejected',()=>{
   assert.throws(()=>buildRehearsal(blockhash,blockhash,1000))
   assert.throws(()=>buildRehearsal(issuer,blockhash,0))
 })
+
+import { readFileSync } from 'node:fs'
+test('historical receipt matches offline SDK-derived addresses and sizes',()=>{
+  const r=JSON.parse(readFileSync(new URL('../evidence/sas-devnet/49628630506/receipt.json',import.meta.url),'utf8'))
+  const built=buildRehearsal(r.issuer,blockhash,r.expiry)
+  assert.deepEqual([built.plan.credential,built.plan.schema,built.plan.attestation].map(k=>k.toBase58()),r.accounts)
+  assert.equal(built.plan.program.toBase58(),r.program)
+  assert.equal(built.passport,r.passportSha256);assert.equal(built.request,r.requestSha256)
+  assert.deepEqual(built.sizes,r.accountBytes)
+  assert.equal(built.transaction.serialize().length,r.transactionBytes)
+  assert.ok(built.transaction.signatures.every(s=>s.every(x=>x===0)))
+})
