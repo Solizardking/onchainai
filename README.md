@@ -82,6 +82,18 @@ availability or certification. The original Lean CI configuration failed before
 kernel execution due to a missing Lake manifest; the corrected workflow must pass
 before asserting the abstract policy is kernel-checked.
 
+## Passport review handoff
+
+See [review request format](docs/PASSPORT-REVIEW.md) for an offline, unsigned
+handoff candidate. It requires a separately supplied passport digest and
+commits the exact supplied Lean policy source bytes and declared Git revision.
+The checker requires independently supplied request and passport references.
+It never authenticates, certifies, submits, or authorizes execution.
+
+The PR #11 Lean workflow passed on Lean 4.19.0, and its six abstract-policy
+theorems reported no axioms. This is not executable refinement or AXIOM/HADES
+certification.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
