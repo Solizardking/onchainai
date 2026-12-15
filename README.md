@@ -94,6 +94,15 @@ The PR #11 Lean workflow passed on Lean 4.19.0, and its six abstract-policy
 theorems reported no axioms. This is not executable refinement or AXIOM/HADES
 certification.
 
+## Pinned-key reviewer response
+
+See [review response candidate](docs/REVIEW-RESPONSE.md) for offline
+Ed25519 checking against a separately supplied reviewer public key, request
+and passport digests, exact policy source, role and expiry. The result
+reports a signed claim only; independent review, certification and execution
+authorization always remain false. No production keys or live service
+endpoint are configured.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
