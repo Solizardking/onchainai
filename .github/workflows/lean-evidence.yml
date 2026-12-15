@@ -13,4 +13,14 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: false
-      - run: lake env lean formal/OnchainAIEvidence.lean
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Check Lean policy and axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean formal/OnchainAIEvidence.lean | tee lean-policy.log
+          if grep -E 'sorryAx|declaration uses .sorry.' lean-policy.log; then exit 1; fi

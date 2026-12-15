@@ -66,6 +66,22 @@ It is not a proof of SHA-256, JSON decoding, JS implementation refinement,
 model execution, or AXIOM/HADES integration. Kernel CI must pass before
 claiming the abstract policy is checked.
 
+## Universal model passport
+
+Open `/model-passport` with a v1 model manifest and an optional JSON array of up
+to eight inference envelopes. The builder recomputes each commitment and rejects
+duplicates or inference declarations that do not match the manifest digest.
+Inference entries are sorted by digest before committing compact UTF-8 JSON
+in builder field order. The optional external BitSOLvm artifact reference is a
+user-declared SHA-256 of external bytes; it is not a BitSOLvm model ID, Merkle
+proof, chain locator or attestation. No private Core code or fixtures are included.
+
+The checker separates internal consistency from a separately supplied reference
+digest. Neither establishes authorship, model execution, external artifact
+availability or certification. The original Lean CI configuration failed before
+kernel execution due to a missing Lake manifest; the corrected workflow must pass
+before asserting the abstract policy is kernel-checked.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.

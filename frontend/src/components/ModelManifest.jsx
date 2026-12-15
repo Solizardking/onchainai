@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { commitManifest } from '../lib/modelManifest.mjs'
 const fields = [
   ['model', 'Model identifier'], ['revision', 'Pinned revision / digest'],
@@ -47,6 +48,7 @@ export default function ModelManifest() {
       {error && <p role="alert">{error}</p>}
     </form>
     {result && <div className="mt-6 space-y-3"><pre className="overflow-x-auto rounded bg-muted p-4 text-xs">{JSON.stringify(result, null, 2)}</pre><button onClick={download} className="rounded border px-4 py-2">Download manifest</button></div>}
+    <Link to="/model-passport" className="mt-6 inline-block underline">Open universal model passport</Link>
     <p className="mt-6 text-sm text-muted-foreground">Unverified metadata commitment only. Not a signed claim, registered model, verified weight file, formal proof or on-chain attestation.</p>
   </section>
 }
