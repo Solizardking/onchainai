@@ -18,6 +18,7 @@ import AIChat from './components/AIChat'
 import Footer from './components/Footer'
 import EvidenceWorkbench from './components/EvidenceWorkbench'
 import ModelManifest from './components/ModelManifest'
+import ModelPassport from './components/ModelPassport'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -105,6 +106,7 @@ function App() {
 
             <Route path="/evidence" element={<EvidenceWorkbench />} />
             <Route path="/model-manifest" element={<ModelManifest />} />
+            <Route path="/model-passport" element={<ModelPassport />} />
 
             <Route path="/chat" element={
               <AIChat />
