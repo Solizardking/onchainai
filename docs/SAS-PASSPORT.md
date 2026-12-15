@@ -34,3 +34,5 @@ readback require a separate rehearsal.
 
 Sources: vendored SAS program state and PDA helpers; official Solana SAS
 documentation: https://solana.com/developers/docs/tools/attestations.
+
+For synthetic transaction assembly and simulation only, see [SAS rehearsal](SAS-REHEARSAL.md).
