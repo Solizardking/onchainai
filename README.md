@@ -5,6 +5,21 @@
 [![Storage](https://img.shields.io/badge/Storage-Cloudflare_R2-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/products/r2/)
 [![License](https://img.shields.io/badge/Protocol-Open_Science-blue)](LICENSE)
 
+## Revival milestone: artifact evidence
+
+The [evidence workbench](/frontend/src/components/EvidenceWorkbench.jsx) at `/evidence`
+creates and compares SHA-256 receipts for arbitrary local files up to 2 MiB.
+It uses browser Web Crypto and does not upload artifact bytes, require a wallet,
+or request a transaction. A matching receipt establishes only byte integrity,
+not authorship, inference correctness, scientific validity, or chain finality.
+
+Run the dependency-free regression tests with Node 22:
+`node --test frontend/tests/evidence.test.mjs`.
+The Flask process liveness endpoint is `GET /api/health`; it is not a readiness
+check for model providers or chain services. The legacy header wallet is a
+simulation, not a connected wallet. AXIOM, HADES and on-chain receipt admission
+are future integration milestones, not active certifications.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
