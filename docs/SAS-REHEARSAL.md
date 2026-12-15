@@ -49,3 +49,7 @@ https://edge.docs.solanalabs.com/clusters/available). The actual RPC value
 from the failed run was not logged. The corrected run will report the verified
 hash on completed simulation results and bounded diagnostics on mismatch.
 No fallback to mainnet or truncated prefix matching is allowed.
+
+## Historical successful simulation
+
+[Run 49628630506 evidence](../evidence/sas-devnet/49628630506/README.md) preserves the exact extracted JSON stdout and source/run manifest. It records the successful synthetic devnet simulation at slot 533448487: 19,533 compute units, 2,273,575 estimated lamports and three matching simulated account layouts. CI checks the receipt's digest and offline SDK correspondence for addresses and sizes. This is historical simulation evidence, not a signed receipt or deployed attestation. No production activation or certification is established.

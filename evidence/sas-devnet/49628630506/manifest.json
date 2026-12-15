@@ -1,0 +1,31 @@
+{
+  "schema": "onchainai/sas-rehearsal-evidence/v1",
+  "scope": "historical-unsigned-synthetic-simulation",
+  "source": {
+    "repository": "Solizardking/onchainai",
+    "commit": "37adbe2d06fd045c1253793a796b8a6f1665ffb0",
+    "tree": "d48d9cd206f939813e4e1c7608154cc95eb6606f",
+    "workflow": ".github/workflows/sas-devnet-rehearsal.yml",
+    "runId": 49628630506,
+    "jobId": 152843269620,
+    "runUrl": "https://github.com/Solizardking/onchainai/actions/runs/49628630506",
+    "jobConclusion": "success",
+    "receiptLoggedAt": "2026-12-15T19:33:39.1400465Z"
+  },
+  "receipt": {
+    "path": "receipt.json",
+    "bytes": 1292,
+    "sha256": "c3ac88f5ee28bd48cb3d0e88139355267bf7288d39a9fa8af8745ee1af6540a6",
+    "extraction": "JSON stdout from successful job; per-line GitHub timestamps removed; UTF-8 LF with final newline"
+  },
+  "claims": {
+    "simulationOnly": true,
+    "independentlyReviewed": false,
+    "sourceAuthorAuthenticated": false,
+    "certified": false,
+    "executionAuthorized": false,
+    "actualOnchainCreation": false,
+    "signed": false,
+    "broadcast": false
+  }
+}
