@@ -1,4 +1,5 @@
 import { Connection, PublicKey } from '@solana/web3.js'
+import { DEVNET_RPC, assertDevnet } from './lib/devnet-network.mjs'
 import { PROGRAM,CREDENTIAL_NAME,SCHEMA_NAME,VERSION,FIELDS,LAYOUT,derivePlan,compareAccounts } from './lib/sas-passport.mjs'
 try {
   const [mode,issuer,passport,request,...extra]=process.argv.slice(2)
@@ -12,13 +13,13 @@ try {
     certified:false,executionAuthorized:false}
   if(mode==='plan')console.log(JSON.stringify({...output,status:'OFFLINE_PLAN_ONLY'},null,2))
   else {
-    const connection=new Connection('https://api.devnet.solana.com','finalized')
-    if(await connection.getGenesisHash()!=='EtWTRABZaYq6iMfeYKouRu166VU2xqa1')throw new Error('Unexpected devnet genesis')
+    const connection=new Connection(DEVNET_RPC,'finalized')
+    const genesisHash=await assertDevnet(connection)
     const snapshot=await connection.getMultipleAccountsInfoAndContext([p.credential,p.schema,p.attestation],{commitment:'finalized'})
     const timestamp=await connection.getBlockTime(snapshot.context.slot)
     if(timestamp===null)throw new Error('Snapshot block time unavailable')
     const result=compareAccounts(p,snapshot.value,timestamp)
-    console.log(JSON.stringify({...output,slot:snapshot.context.slot,blockTime:timestamp,...result},null,2))
+    console.log(JSON.stringify({...output,genesisHash,slot:snapshot.context.slot,blockTime:timestamp,...result},null,2))
     if(result.status!=='COMMITMENT_MATCH')process.exitCode=1
   }
 } catch(error) { console.error(error.message);process.exitCode=2 }
