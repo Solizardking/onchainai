@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { downloadInferenceReceipt } from '../lib/inferenceReceipt.mjs'
 import { motion } from 'framer-motion'
 import { Send, Sparkles, ShieldCheck, Loader2, Cpu, Zap, Globe } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -25,6 +26,9 @@ const AIChat = () => {
     },
   ])
   const [input, setInput] = useState('')
+  const [captureReceipt, setCaptureReceipt] = useState(false)
+  const [manifestDigest, setManifestDigest] = useState('')
+  const inFlight = useRef(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [routerStatus, setRouterStatus] = useState(null)
@@ -53,9 +57,16 @@ const AIChat = () => {
 
   const handleSend = async () => {
     const text = input.trim()
-    if (!text || loading) return
+    if (!text || inFlight.current) return
+    if (captureReceipt && manifestDigest && !/^[0-9a-f]{64}$/.test(manifestDigest)) {
+      setError('Declared manifest digest must be 64 lowercase hexadecimal characters.')
+      return
+    }
+    inFlight.current = true
+    const capture = captureReceipt ? { manifestDigest: manifestDigest || null } : null
 
     const nextMessages = [...messages, { role: 'user', content: text }]
+    const history = nextMessages.map(({ role, content }) => ({ role, content }))
     setMessages(nextMessages)
     setInput('')
     setLoading(true)
@@ -64,30 +75,34 @@ const AIChat = () => {
     try {
       let data
       if (chatMode === CHAT_MODES.NEMO_CLAWD) {
-        data = await chatWithNemoClawd(text, nextMessages, nemoModel)
+        data = await chatWithNemoClawd(text, history, nemoModel, null, capture)
         setMessages([...nextMessages, {
           role: 'assistant', content: data.reply,
           model: data.model, provider: data.provider,
+          localEvidence: data.localEvidence, localEvidenceError: data.localEvidenceError,
           tokens: data.tokens_used, ms: data.inference_ms,
         }])
       } else if (chatMode === CHAT_MODES.OPENROUTER) {
-        data = await chatWithOpenRouter(text, nextMessages, orSelectedModel)
+        data = await chatWithOpenRouter(text, history, orSelectedModel, null, null, 7, null, capture)
         setMessages([...nextMessages, {
           role: 'assistant', content: data.reply,
           model: data.model, provider: data.provider,
+          localEvidence: data.localEvidence, localEvidenceError: data.localEvidenceError,
           tokens: data.tokens_used, ms: data.inference_ms,
           cost: data.cost,
         }])
       } else {
-        data = await sendChatMessage(text, nextMessages)
+        data = await sendChatMessage(text, history, capture)
         setMessages([...nextMessages, {
           role: 'assistant', content: data.reply,
-          model: data.model, provider: data.provider, receipt: data.zk_receipt,
+          model: data.model, provider: data.provider,
+          localEvidence: data.localEvidence, localEvidenceError: data.localEvidenceError, receipt: data.zk_receipt,
         }])
       }
     } catch (err) {
       setError(err.message || 'Something went wrong.')
     } finally {
+      inFlight.current = false
       setLoading(false)
     }
   }
@@ -97,6 +112,7 @@ const AIChat = () => {
   }
 
   const handleModeChange = (mode) => {
+    if (inFlight.current) return
     setChatMode(mode)
     const greetings = {
       [CHAT_MODES.NEMO_CLAWD]: "Switched to **Nemo Clawd** — my Solana-native self, trained on 87K examples. Running via Ollama + NIM fallback.",
@@ -134,7 +150,7 @@ const AIChat = () => {
               {modeTitle[chatMode]}
             </CardTitle>
             <div className="flex items-center gap-2">
-              <Select value={chatMode} onValueChange={handleModeChange}>
+              <Select disabled={loading} value={chatMode} onValueChange={handleModeChange}>
                 <SelectTrigger className="w-[150px] h-8 text-xs">
                   <SelectValue />
                 </SelectTrigger>
@@ -152,7 +168,7 @@ const AIChat = () => {
               </Select>
 
               {chatMode === CHAT_MODES.OPENROUTER && (
-                <Select value={orSelectedModel} onValueChange={setOrSelectedModel}>
+                <Select disabled={loading} value={orSelectedModel} onValueChange={setOrSelectedModel}>
                   <SelectTrigger className="w-[160px] h-8 text-xs">
                     <SelectValue />
                   </SelectTrigger>
@@ -209,9 +225,11 @@ const AIChat = () => {
                     {msg.provider} · {msg.model}
                     {msg.tokens ? ` · ${msg.tokens} tokens · ${msg.ms}ms` : ''}
                     {msg.cost ? ` · $${msg.cost}` : ''}
-                    {msg.receipt ? ' · ZK receipt attached' : ''}
+                    {msg.receipt ? ' · Provider receipt attached (unverified)' : ''}
                   </p>
                 )}
+                {msg.localEvidence && <button className="mt-2 block text-xs underline" onClick={() => downloadInferenceReceipt(msg.localEvidence)}>Export unsigned inference receipt</button>}
+                {msg.localEvidenceError && <p className="mt-2 text-xs">Local receipt unavailable: {msg.localEvidenceError}</p>}
               </div>
             </div>
           ))}
@@ -230,7 +248,16 @@ const AIChat = () => {
           <div ref={scrollRef} />
         </CardContent>
 
-        <div className="p-4 border-t flex items-center gap-2">
+        <div className="border-t px-4 pt-3 text-xs space-y-2">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={captureReceipt} disabled={loading} onChange={e => setCaptureReceipt(e.target.checked)} /> Create unsigned local receipt for next response</label>
+          {captureReceipt && <>
+            <label className="block">Declared model manifest SHA-256 (optional, not independently checked)
+              <input value={manifestDigest} maxLength={64} disabled={loading} onChange={e => setManifestDigest(e.target.value)} className="mt-1 block w-full rounded border bg-background p-2 font-mono" />
+            </label>
+            <p className="text-muted-foreground">Exports contain hashes and provider/model labels, not prompt or reply text. Hashes are not encryption; predictable inputs may be guessable. No proof, signature or chain submission.</p>
+          </>}
+        </div>
+        <div className="p-4 flex items-center gap-2">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}

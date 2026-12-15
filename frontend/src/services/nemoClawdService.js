@@ -1,5 +1,6 @@
 /* Nemo Clawd — Solana-native AI model frontend service */
 // Uses relative path /api so Vite proxy works in dev, same-origin in production
+import { attachLocalEvidence } from "../lib/inferenceReceipt.mjs";
 const BACKEND_URL = "/api";
 
 export async function getNemoClawdStatus() {
@@ -10,15 +11,16 @@ export async function getNemoClawdStatus() {
   return await response.json();
 }
 
-export async function chatWithNemoClawd(message, history = [], model = null, systemPrompt = null) {
+export async function chatWithNemoClawd(message, history = [], model = null, systemPrompt = null, capture = null) {
   const body = { message, history };
   if (model) body.model = model;
   if (systemPrompt) body.system_prompt = systemPrompt;
 
+  const serialized = JSON.stringify(body);
   const response = await fetch(`${BACKEND_URL}/nemo-clawd/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: serialized,
   });
 
   if (!response.ok) {
@@ -26,7 +28,7 @@ export async function chatWithNemoClawd(message, history = [], model = null, sys
     throw new Error(errorData.error || "Nemo Clawd unavailable");
   }
 
-  return await response.json();
+  return attachLocalEvidence(await response.json(), "/api/nemo-clawd/chat", serialized, capture);
 }
 
 export async function switchNemoClawdModel(model) {

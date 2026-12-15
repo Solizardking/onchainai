@@ -31,6 +31,20 @@ The wallet connector is independent of this unsigned local artifact.
 No SAS attestation, authenticated identity, inference proof or certification is
 claimed by this milestone.
 
+## Chat inference receipts
+
+In `/chat`, opt in before sending to create an unsigned local observation for a successful
+Nemo Clawd, zkrouter or OpenRouter reply. The record commits to the UTF-8 JSON request body
+exactly as serialized by the browser and the UTF-8 reply string, endpoint, provider-reported
+model/provider labels and an optional user-declared model manifest SHA-256.
+The outer receipt hashes the compact JSON record in builder field order.
+It does not include raw request or response text. Hashes are not encryption and may permit
+guessing predictable inputs. Both text commitments are limited to 2 MiB.
+The request body is not necessarily the final upstream model input; provider labels and
+declared model commitments are not independently checked. Nothing is signed, submitted
+on-chain, or automatically stored beyond the current chat session. No inference correctness,
+authorship, SAS attestation or AXIOM/HADES certification is established.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
