@@ -103,6 +103,13 @@ reports a signed claim only; independent review, certification and execution
 authorization always remain false. No production keys or live service
 endpoint are configured.
 
+## SAS passport devnet plan
+
+See [SAS passport plan](docs/SAS-PASSPORT.md) for deterministic addresses and
+read-only devnet account comparison. The proposed schema binds two digest
+references without publishing raw model or inference data. No schema or
+attestation has been created, and no transaction or execution is authorized.
+
 ## 🌌 The Vision
 
 The **Biological Intelligence Protocol** is a revolutionary decentralized infrastructure that bridges high-performance **Biological Foundation Models (BFMs)** with the **Solana Blockchain**. By leveraging advanced AI, the protocol enables the generation, analysis, and immutable attestation of synthetic biological data—paving the way for autonomous life simulations, decentralized drug discovery, and verifiable genetic intelligence.
