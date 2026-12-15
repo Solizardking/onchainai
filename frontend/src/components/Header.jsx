@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useReadOnlyWallet } from '../hooks/useReadOnlyWallet'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -20,8 +21,8 @@ import { Badge } from '@/components/ui/badge'
 
 const Header = ({ darkMode, toggleDarkMode }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isWalletConnected, setIsWalletConnected] = useState(false)
-  const [walletAddress, setWalletAddress] = useState('')
+  const { address: walletAddress, connect: connectWallet, disconnect: disconnectWallet, busy, error: walletError } = useReadOnlyWallet()
+  const isWalletConnected = Boolean(walletAddress)
   const location = useLocation()
 
   const navigation = [
@@ -34,22 +35,6 @@ const Header = ({ darkMode, toggleDarkMode }) => {
     { name: 'Analytics', href: '/analytics', icon: BarChart3 },
     { name: 'Evidence', href: '/evidence', icon: Database },
   ]
-
-  const connectWallet = async () => {
-    try {
-      // Simulate wallet connection
-      // In production, integrate with @solana/wallet-adapter-react
-      setIsWalletConnected(true)
-      setWalletAddress('AJu9aQuqFAmrbgPHkfURPmrieb5xksMkGnGYXd8pVTM8')
-    } catch (error) {
-      console.error('Failed to connect wallet:', error)
-    }
-  }
-
-  const disconnectWallet = () => {
-    setIsWalletConnected(false)
-    setWalletAddress('')
-  }
 
   const formatAddress = (address) => {
     if (!address) return ''
@@ -120,13 +105,14 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               <div className="flex items-center space-x-2">
                 <Badge variant="secondary" className="hidden sm:flex">
                   <Wallet className="h-3 w-3 mr-1" />
-                  Demo: {formatAddress(walletAddress)}
+                  {formatAddress(walletAddress)}
                 </Badge>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={disconnectWallet}
-                  className="hidden sm:flex"
+                  disabled={busy}
+                  className="flex"
                 >
                   Disconnect
                 </Button>
@@ -134,10 +120,11 @@ const Header = ({ darkMode, toggleDarkMode }) => {
             ) : (
               <Button
                 onClick={connectWallet}
+                disabled={busy}
                 className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
               >
                 <Wallet className="h-4 w-4 mr-2" />
-                Demo Wallet
+                Connect Wallet
               </Button>
             )}
 
@@ -157,6 +144,7 @@ const Header = ({ darkMode, toggleDarkMode }) => {
           </div>
         </div>
 
+        {walletError && <p role="alert" className="pb-2 text-sm text-red-600">{walletError}</p>}
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <motion.div
@@ -189,12 +177,13 @@ const Header = ({ darkMode, toggleDarkMode }) => {
               {isWalletConnected ? (
                 <div className="px-3 py-2 space-y-2">
                   <div className="text-sm text-muted-foreground">
-                    Simulated: {formatAddress(walletAddress)}
+                    Connected: {formatAddress(walletAddress)}
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={disconnectWallet}
+                  disabled={busy}
                     className="w-full"
                   >
                     Disconnect Wallet
@@ -204,10 +193,11 @@ const Header = ({ darkMode, toggleDarkMode }) => {
                 <div className="px-3 py-2">
                   <Button
                     onClick={connectWallet}
+                disabled={busy}
                     className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
                   >
                     <Wallet className="h-4 w-4 mr-2" />
-                    Demo Wallet
+                    Connect Wallet
                   </Button>
                 </div>
               )}

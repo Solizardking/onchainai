@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test frontend/tests/evidence.test.mjs
+      - run: node --test frontend/tests/*.test.mjs
       - run: python3 -m py_compile backend/main.py
