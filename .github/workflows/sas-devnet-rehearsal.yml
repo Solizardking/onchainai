@@ -1,0 +1,29 @@
+name: SAS devnet unsigned simulation
+on:
+  workflow_dispatch:
+    inputs:
+      issuer:
+        description: Dedicated devnet public address (public run metadata/logs)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test scripts/sas-rehearsal.test.mjs
+      - name: Unsigned synthetic devnet rehearsal
+        env:
+          ISSUER: ${{ inputs.issuer }}
+        run: |
+          set -euo pipefail
+          node scripts/sas-rehearsal.mjs simulate "$ISSUER"

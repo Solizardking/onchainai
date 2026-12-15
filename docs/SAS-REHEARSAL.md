@@ -27,3 +27,14 @@ separate. The SDK CI uses no live RPC or user wallet.
 The issuer is intentionally not selected by this repository. Live execution
 requires explicit owner selection and review; mainnet deployment is not part
 of this milestone.
+
+## Manual GitHub Actions rehearsal
+
+After the workflow is merged to the default branch, use Actions → SAS devnet
+unsigned simulation → Run workflow and supply an approved devnet public address.
+The input and simulation output may be visible in public run metadata and logs;
+use a dedicated public rehearsal address only. No secret or signing key should
+be supplied. The workflow has read-only repository permissions, no wallet
+credentials, and invokes the existing simulation-only CLI with synthetic data.
+A failed or incomplete simulation is not deployment evidence. There is no
+scheduled or automatic network simulation.
